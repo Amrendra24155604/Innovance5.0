@@ -1,35 +1,21 @@
 services:
-  # Production:  docker compose up --build -d
   app:
     build:
       context: .
       target: runner
-    container_name: innovance-app
-    ports:
-      - "${PORT:-3000}:3000"
+    expose:
+      - "3000"
     environment:
       NODE_ENV: production
+      PORT: "3000"
+      HOSTNAME: "0.0.0.0"
     env_file:
       - path: .env
         required: false
     restart: unless-stopped
+    networks:
+      - dokploy-network
 
-  # Development: docker compose --profile dev up --build dev
-  dev:
-    profiles: ["dev"]
-    build:
-      context: .
-      target: dev
-    container_name: innovance-dev
-    ports:
-      - "${PORT:-3000}:3000"
-    environment:
-      NODE_ENV: development
-      WATCHPACK_POLLING: "true"   # reliable hot reload on Windows/macOS
-    env_file:
-      - path: .env
-        required: false
-    volumes:
-      - .:/app
-      - /app/node_modules         # keep container's node_modules
-      - /app/.next
+networks:
+  dokploy-network:
+    external: true

@@ -1,26 +1,360 @@
 @import "tailwindcss";
+@import "@heroui/styles";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@theme {
+  --color-wec-red: #e10600;
+  --color-wec-red-deep: #8f0400;
+  --color-wec-blue: #1e5bff;
+  --color-wec-blue-deep: #082a8f;
+  --color-wec-yellow: #ffd400;
+  --color-carbon: #05070d;
+  --color-panel: #0b101a;
+  --color-panel-2: #111827;
+  --color-line: #222c3f;
+
+  --animate-float: float 9s ease-in-out infinite;
+  --animate-float-slow: float 14s ease-in-out infinite;
+  --animate-twinkle: twinkle 4.5s ease-in-out infinite;
+  --animate-spin-slow: spin 22s linear infinite;
+  --animate-scan: scan 8s linear infinite;
+  --animate-glow: glow 5s ease-in-out infinite;
+  --animate-lights: lights 2.4s steps(1, end) infinite;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-space);
+  --font-display: var(--font-barlow);
+  --font-mono: var(--font-jetbrains);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/* ---------- WEC-flavoured dark theme ---------- */
+:root,
+.dark,
+[data-theme="dark"] {
+  color-scheme: dark;
+  --background: #05070d;
+  --foreground: #f3f5fa;
+
+  --surface: #0b101a;
+  --surface-foreground: #f3f5fa;
+  --surface-secondary: #111827;
+  --surface-secondary-foreground: #f3f5fa;
+  --surface-tertiary: #182136;
+
+  --overlay: #0b101a;
+  --overlay-foreground: #f3f5fa;
+  --muted: #98a3b8;
+
+  --default: #1a2436;
+  --default-foreground: #f3f5fa;
+
+  --field-background: #0a0f18;
+  --field-foreground: #f3f5fa;
+  --field-placeholder: #748096;
+  --field-border: #28334a;
+  --field-hover: #0f1623;
+  --field-focus: #0f1623;
+  --field-border-hover: #3a4864;
+  --field-border-focus: #e10600;
+
+  --accent: #e10600;
+  --accent-foreground: #ffffff;
+  --accent-hover: #ff1a12;
+  --accent-soft: rgba(225, 6, 0, 0.14);
+  --accent-soft-foreground: #ff6b64;
+
+  --success: #1e5bff;
+  --success-foreground: #ffffff;
+  --warning: #ffd400;
+  --warning-foreground: #05070d;
+  --warning-soft: rgba(255, 212, 0, 0.14);
+  --warning-soft-foreground: #ffe666;
+  --danger: #e10600;
+  --danger-foreground: #ffffff;
+
+  --border: #222c3f;
+  --separator: #1a2334;
+  --focus: #e10600;
+  --link: #ffffff;
+
+  --radius: 0.25rem;
+  --field-radius: 0.125rem;
+  --surface-shadow: none;
+  --overlay-shadow: 0 24px 80px rgba(0, 0, 0, 0.6);
+
+  --font-sans: var(--font-space), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, monospace;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 6rem;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-space), ui-sans-serif, system-ui, sans-serif;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: #e10600;
+  color: #ffffff;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  background: #05070d;
+}
+::-webkit-scrollbar-thumb {
+  background: #2a3550;
+  border: 2px solid #05070d;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #e10600;
+}
+
+/* HeroUI surfaces, sharpened for motorsport */
+@layer components {
+  .button {
+    border-radius: 0.125rem;
+    font-family: var(--font-barlow), ui-sans-serif, sans-serif;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    font-weight: 800;
+    font-style: italic;
+  }
+
+  .chip {
+    border-radius: 0.125rem;
+    font-family: var(--font-jetbrains), monospace;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    font-size: 0.65rem;
+  }
+
+  .accordion {
+    border: 0;
+  }
+
+  .accordion__trigger {
+    border-radius: 0;
+  }
+}
+
+/* ---------- Texture & layout helpers ---------- */
+.bg-grid {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.055) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.055) 1px, transparent 1px);
+  background-size: 56px 56px;
+}
+
+.bg-grid-fine {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+  background-size: 22px 22px;
+}
+
+.bg-carbon {
+  background-color: #070a11;
+  background-image:
+    repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.022) 0 1px, transparent 1px 4px),
+    repeating-linear-gradient(-45deg, rgba(255, 255, 255, 0.022) 0 1px, transparent 1px 4px);
+}
+
+.fade-edges {
+  mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
+}
+
+.text-outline {
+  color: transparent;
+  -webkit-text-stroke: 2px rgba(255, 255, 255, 0.92);
+}
+
+.text-outline-red {
+  color: transparent;
+  -webkit-text-stroke: 2px #e10600;
+}
+
+.text-outline-faint {
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(255, 255, 255, 0.22);
+}
+
+@media (max-width: 640px) {
+  .text-outline,
+  .text-outline-red {
+    -webkit-text-stroke-width: 1.25px;
+  }
+}
+
+.clip-corner {
+  clip-path: polygon(0 0, calc(100% - 18px) 0, 100% 18px, 100% 100%, 0 100%);
+}
+
+.clip-corner-sm {
+  clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 0 100%);
+}
+
+.clip-slant {
+  clip-path: polygon(0 0, 100% 0, calc(100% - 12px) 100%, 0 100%);
+}
+
+/* ---------- Marquee ---------- */
+.marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee var(--marquee-duration, 38s) linear infinite;
+}
+
+.marquee-reverse {
+  animation-direction: reverse;
+}
+
+.pause-on-hover:hover .marquee {
+  animation-play-state: paused;
+}
+
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-14px) rotate(1.5deg);
+  }
+}
+
+@keyframes twinkle {
+  0%,
+  100% {
+    opacity: 0.15;
+    transform: scale(0.8);
+  }
+  50% {
+    opacity: 0.9;
+    transform: scale(1.15);
+  }
+}
+
+@keyframes scan {
+  0% {
+    transform: translateY(-100%);
+  }
+  100% {
+    transform: translateY(100vh);
+  }
+}
+
+@keyframes glow {
+  0%,
+  100% {
+    opacity: 0.45;
+  }
+  50% {
+    opacity: 0.8;
+  }
+}
+
+@keyframes lights {
+  0%,
+  39% {
+    opacity: 1;
+    box-shadow: 0 0 24px rgba(225, 6, 0, 0.85);
+  }
+  40%,
+  100% {
+    opacity: 0.25;
+    box-shadow: none;
+  }
+}
+
+@keyframes dash {
+  to {
+    stroke-dashoffset: -1000;
+  }
+}
+
+@keyframes loadbar {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(320%);
+  }
+}
+
+.loadbar {
+  animation: loadbar 1.4s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+}
+
+.track-dash {
+  animation: dash 18s linear infinite;
+}
+
+/* ---------- 3D helpers ---------- */
+.perspective {
+  perspective: 1200px;
+}
+
+.preserve-3d {
+  transform-style: preserve-3d;
+}
+
+.backface-hidden {
+  backface-visibility: hidden;
+}
+
+.tilt-card {
+  transition: transform 450ms cubic-bezier(0.16, 1, 0.3, 1);
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+.tilt-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(
+    420px circle at var(--mx, 50%) var(--my, 50%),
+    rgba(255, 255, 255, 0.13),
+    transparent 45%
+  );
+  opacity: 0;
+  transition: opacity 300ms ease;
+}
+
+.tilt-card:hover::after {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .tilt-card {
+    transform: none !important;
+  }
 }

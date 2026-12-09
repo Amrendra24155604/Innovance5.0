@@ -51,8 +51,8 @@ export function Institutions() {
   return (
     <section id="kiit" className="relative overflow-hidden border-b border-white/10 bg-carbon py-20 sm:py-28">
       <div className="absolute inset-0 bg-grid opacity-[0.1]" />
-      <Spotlight className="-left-40 top-1/4" color="rgba(225,6,0,0.16)" />
-      <Spotlight className="-right-40 bottom-0" color="rgba(30,91,255,0.14)" delay={1.4} />
+      <Spotlight className="-left-40 top-1/4" color="rgba(244,58,47,0.18)" />
+      <Spotlight className="-right-40 bottom-0" color="rgba(47,99,255,0.2)" delay={1.4} />
 
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <SectionHeading
@@ -67,9 +67,9 @@ export function Institutions() {
         />
 
         <div className="mt-14 space-y-16 sm:space-y-24">
-          <InstitutionBlock data={kiit} align="left" accent="#E10600" />
+          <InstitutionBlock data={kiit} align="left" accent="#f43a2f" />
           <div className="h-px w-full bg-gradient-to-r from-transparent via-white/15 to-transparent" />
-          <InstitutionBlock data={kiss} align="right" accent="#1E5BFF" />
+          <InstitutionBlock data={kiss} align="right" accent="#2f63ff" />
         </div>
 
         <Reveal delay={0.1}>

@@ -1,21 +1,14 @@
 "use client";
 
-import { Button } from "@heroui/react";
-import { ArrowDown, ArrowUpRight, CalendarDays, MapPin, ScanLine } from "lucide-react";
+import { ArrowDown, ArrowUpRight, CalendarDays, MapPin, ScanLine, Ticket } from "lucide-react";
 import { motion, useReducedMotion } from "motion/react";
-import { site, pillars } from "@/lib/site";
+import { eventFacts, pillars, site } from "@/lib/site";
 import { Marquee } from "@/components/ui/marquee";
-import { Sparkles } from "@/components/ui/sparkles";
-import { Spotlight } from "@/components/ui/spotlight";
-import { TiltCard } from "@/components/ui/tilt-card";
-import { Countdown } from "./countdown";
 
-const dossierRows = [
-  { label: "Dates", value: "9—10 Jan 2027" },
-  { label: "Venue", value: "KIIT University" },
-  { label: "Organised by", value: "IoT Lab, KIIT" },
-  { label: "Audience", value: "40,000+ students" },
-  { label: "Format", value: "2 days · 4 headline acts" },
+const heroFacts = [
+  { label: "Dates", value: "9—10 Jan 2027", icon: CalendarDays },
+  { label: "Venue", value: "KIIT University", icon: MapPin },
+  { label: "Passes", value: "₹259", icon: Ticket },
 ];
 
 export function SponsorHero() {
@@ -25,198 +18,190 @@ export function SponsorHero() {
     document.getElementById(id)?.scrollIntoView({ behavior: "smooth", block: "start" });
 
   return (
-    <section id="top" className="relative isolate overflow-hidden border-b border-white/10 bg-carbon">
-      <div className="absolute inset-0 -z-20 bg-grid opacity-[0.14]" />
-      <div className="absolute inset-0 -z-20 bg-[radial-gradient(circle_at_18%_18%,rgba(225,6,0,0.16),transparent_38%),radial-gradient(circle_at_82%_74%,rgba(30,91,255,0.16),transparent_40%)]" />
-      <Spotlight className="-left-52 top-0 -z-10" color="rgba(225,6,0,0.24)" />
-      <Spotlight className="-right-40 bottom-0 -z-10" color="rgba(30,91,255,0.22)" delay={1.6} />
-      <Sparkles className="-z-10 opacity-60" />
+    <section
+      id="top"
+      className="relative isolate overflow-hidden bg-royal text-white"
+    >
+      <div className="absolute inset-0 -z-30 bg-[linear-gradient(140deg,#2f63ff_0%,#1c50e6_45%,#0b2f9e_100%)]" />
+      <div className="absolute inset-0 -z-20 bg-halftone opacity-25" />
+      <div className="absolute inset-x-0 bottom-0 -z-20 h-40 bg-[linear-gradient(180deg,transparent,rgba(6,20,47,0.35))]" />
+      <div className="pointer-events-none absolute -left-24 top-16 -z-10 h-72 w-72 rounded-full bg-wec-yellow/25 blur-[90px]" />
+      <div className="pointer-events-none absolute right-0 top-0 -z-10 h-[28rem] w-[28rem] rounded-full bg-wec-red/25 blur-[110px]" />
 
-      <div className="pointer-events-none absolute right-[-3%] top-[6%] hidden select-none lg:block">
-        <span className="text-outline-faint font-display text-[24rem] font-black italic leading-none">
-          05
-        </span>
-      </div>
-      <div className="pointer-events-none absolute left-0 top-0 -z-10 h-full w-[3px] bg-gradient-to-b from-wec-red via-wec-blue to-wec-yellow" />
+      <span
+        aria-hidden
+        className="pointer-events-none absolute -right-10 top-16 -z-10 hidden select-none font-display text-[30rem] font-black italic leading-none text-white/10 lg:block"
+      >
+        05
+      </span>
 
-      <div className="mx-auto grid w-full max-w-7xl gap-12 px-4 pb-16 pt-12 sm:px-6 lg:grid-cols-[1.15fr_0.85fr] lg:items-center lg:gap-14 lg:px-8 lg:pb-24 lg:pt-20">
+      <div className="relative mx-auto grid w-full max-w-7xl gap-12 px-4 pb-14 pt-10 sm:px-6 lg:grid-cols-[1.12fr_0.88fr] lg:items-center lg:gap-10 lg:px-8 lg:pb-20 lg:pt-16">
         <motion.div
-          initial={reduce ? false : { opacity: 0, y: 24 }}
+          initial={reduce ? false : { opacity: 0, y: 22 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
+          transition={{ duration: 0.75, ease: [0.16, 1, 0.3, 1] }}
         >
-          <div className="flex flex-wrap items-center gap-3 font-mono text-[10px] uppercase tracking-[0.22em]">
-            <span className="flex items-center gap-2 text-wec-yellow">
-              <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-wec-yellow" />
+          <div className="flex flex-wrap items-center gap-3 font-mono text-[10px] font-bold uppercase tracking-[0.2em]">
+            <span className="inline-flex items-center gap-2 bg-wec-yellow px-2.5 py-1 text-navy">
+              <span className="h-1.5 w-1.5 rounded-full bg-wec-red" />
               {site.kicker}
             </span>
-            <span className="h-3 w-px bg-white/20" />
-            <span className="text-white/50">{site.brochure} · 2027</span>
+            <span className="text-white/70">Edition 05 · {site.brochure}</span>
           </div>
 
-          <p className="mt-8 font-mono text-[10px] font-bold uppercase tracking-[0.38em] text-white/55 sm:text-xs">
-            IoT Lab, KIIT presents
-          </p>
-
-          <h1 className="mt-2 font-display font-black uppercase italic leading-[0.78] tracking-[-0.025em]">
-            <span className="block text-[clamp(4.2rem,11.5vw,10.5rem)] text-white drop-shadow-[0_10px_40px_rgba(0,0,0,0.55)]">
+          <h1 className="mt-7 font-display font-black uppercase italic leading-[0.78] tracking-[-0.03em]">
+            <span className="block text-[clamp(3.8rem,10.5vw,9rem)] text-white">
               Innovance
             </span>
             <span className="mt-1 flex items-end gap-4 sm:gap-6">
-              <span className="relative block text-[clamp(5.4rem,13.5vw,12.5rem)] text-wec-red">
+              <span className="relative block text-[clamp(5rem,12vw,10.5rem)] text-wec-red drop-shadow-[0_10px_30px_rgba(6,20,47,0.35)]">
                 5.0
-                <span className="absolute -right-4 bottom-4 hidden h-3 w-20 -skew-x-[30deg] bg-wec-yellow sm:block lg:w-32" />
+                <span className="absolute -right-2 bottom-3 h-3 w-16 -skew-x-[30deg] bg-wec-yellow sm:w-24" />
               </span>
-              <span className="mb-4 hidden max-w-48 border-l-2 border-wec-yellow/80 pl-3 font-mono text-[11px] font-bold not-italic uppercase leading-relaxed tracking-[0.16em] text-white/75 md:block">
+              <span className="mb-3 hidden max-w-44 border-l-2 border-wec-yellow/80 pl-3 font-mono text-[10px] font-bold not-italic uppercase leading-relaxed tracking-[0.16em] text-white/80 md:block">
                 Fifth edition
                 <br />
-                Event brochure
+                9—10 Jan 2027
               </span>
             </span>
           </h1>
 
-          <p className="mt-6 max-w-xl text-lg leading-relaxed text-white/80 sm:text-xl">
+          <p className="mt-6 font-display text-3xl font-bold uppercase italic leading-none text-wec-yellow sm:text-4xl">
             {site.tagline}
           </p>
-          <p className="mt-3 max-w-xl text-sm leading-relaxed text-white/55 sm:text-base">
-            The flagship event of IoT Lab, KIIT returns for its fifth edition with a two-day
-            hackathon, a DJ night, a Game Dev event or guest speaker, and a comedy close at KIIT.
+          <p className="mt-4 max-w-xl text-base leading-relaxed text-white/80 sm:text-lg">
+            Two days of building, shipping and showing up. A hackathon by day, EDM by night —
+            and 900+ students who came to make something real.
           </p>
 
           <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-            <Button
-              variant="primary"
-              size="lg"
-              onPress={() => scrollTo("event")}
-              className="h-12 w-full gap-2 px-6 text-xs sm:w-auto"
-            >
-              Explore the event
-              <ArrowUpRight size={16} strokeWidth={2.6} />
-            </Button>
-            <Button
-              variant="outline"
-              size="lg"
-              onPress={() => scrollTo("programme")}
-              className="h-12 w-full gap-2 border-white/25 px-6 text-xs text-white hover:border-wec-yellow hover:text-wec-yellow sm:w-auto"
+            <button
+              type="button"
+              onClick={() => scrollTo("programme")}
+              className="inline-flex min-h-12 items-center justify-center gap-2 bg-wec-yellow px-6 font-display text-lg font-bold uppercase italic tracking-wide text-navy transition-colors hover:bg-white"
             >
               See the programme
-              <ArrowDown size={15} strokeWidth={2.4} />
-            </Button>
+              <ArrowDown size={17} strokeWidth={2.8} />
+            </button>
+            <button
+              type="button"
+              onClick={() => scrollTo("event")}
+              className="inline-flex min-h-12 items-center justify-center gap-2 border border-white/40 px-6 font-display text-lg font-bold uppercase italic tracking-wide text-white transition-colors hover:border-wec-yellow hover:text-wec-yellow"
+            >
+              Explore the lineup
+              <ArrowUpRight size={17} strokeWidth={2.6} />
+            </button>
           </div>
 
-          <div className="mt-10 flex flex-wrap items-end gap-6">
-            <div>
-              <p className="mb-2 font-mono text-[10px] uppercase tracking-[0.26em] text-white/45">
-                The countdown is on
-              </p>
-              <Countdown />
-            </div>
-            <div className="hidden h-16 w-px bg-white/10 sm:block" />
-            <div className="space-y-2 font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-white/70 sm:text-xs">
-              <p className="text-[10px] font-bold tracking-[0.24em] text-white/70">Join us on</p>
-              <p className="flex items-center gap-2 text-white/80">
-                <CalendarDays size={14} className="text-wec-red" />
-                {site.dates}
-              </p>
-              <p className="flex items-center gap-2 text-white/80">
-                <MapPin size={14} className="text-wec-blue" />
-                {site.venue}
-              </p>
-            </div>
+          <div className="mt-9 flex flex-wrap items-center gap-x-7 gap-y-3">
+            {heroFacts.map((fact) => (
+              <div key={fact.label} className="flex items-center gap-2.5">
+                <fact.icon size={15} className="shrink-0 text-wec-yellow" />
+                <span>
+                  <span className="block font-mono text-[8px] uppercase tracking-[0.2em] text-white/55">
+                    {fact.label}
+                  </span>
+                  <span className="block font-mono text-[11px] font-bold uppercase tracking-[0.1em] text-white">
+                    {fact.value}
+                  </span>
+                </span>
+              </div>
+            ))}
           </div>
         </motion.div>
 
         <motion.div
-          initial={reduce ? false : { opacity: 0, y: 32 }}
+          initial={reduce ? false : { opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.9, delay: 0.15, ease: [0.16, 1, 0.3, 1] }}
-          className="relative z-10 w-full max-w-md justify-self-center lg:justify-self-end"
+          transition={{ duration: 0.85, delay: 0.12, ease: [0.16, 1, 0.3, 1] }}
+          className="relative w-full max-w-sm justify-self-center sm:max-w-md lg:justify-self-end"
         >
-          <TiltCard className="relative">
-            <div className="absolute -inset-8 -z-10 bg-wec-red/15 blur-3xl" />
-            <div className="clip-corner relative overflow-hidden border border-white/20 bg-[#080d16]/90 shadow-[0_35px_90px_rgba(0,0,0,0.65)] backdrop-blur-xl">
-              <div className="flex items-center justify-between bg-wec-red px-5 py-3">
-                <span className="font-mono text-[10px] font-bold uppercase tracking-[0.2em] text-white">
-                  Event dossier
-                </span>
-                <ScanLine size={15} className="text-white" />
-              </div>
-
-              <div className="relative p-5 sm:p-6">
-                <div className="absolute right-4 top-4 h-16 w-16 rounded-full border border-white/15" />
-                <div className="absolute right-7 top-7 h-10 w-10 rounded-full border border-wec-yellow/40" />
-
-                <div className="flex items-start justify-between">
-                  <div>
-                    <p className="font-mono text-[9px] uppercase tracking-[0.24em] text-white/50">
-                      Edition
-                    </p>
-                    <p className="mt-1 font-display text-6xl font-black italic leading-none text-white">
-                      05
-                    </p>
-                  </div>
-                  <div className="relative z-10 text-right">
-                    <p className="font-mono text-[9px] uppercase tracking-[0.2em] text-white/50">
-                      Year
-                    </p>
-                    <p className="font-display text-2xl font-black italic text-wec-yellow">2027</p>
-                  </div>
-                </div>
-
-                <div className="mt-7 grid grid-cols-2 gap-x-4 gap-y-4 border-y border-dashed border-white/15 py-5 font-mono text-[10px] uppercase tracking-[0.12em]">
-                  {dossierRows.map((row) => (
-                    <div key={row.label}>
-                      <p className="text-white/55">{row.label}</p>
-                      <p className="mt-1 leading-snug text-white">{row.value}</p>
-                    </div>
-                  ))}
-                </div>
-
-                <div className="mt-5 flex items-end justify-between gap-4">
-                  <div>
-                    <p className="font-mono text-[9px] uppercase tracking-[0.16em] text-white/55">
-                      {site.venueShort}
-                    </p>
-                    <p className="mt-1 font-mono text-[9px] uppercase tracking-[0.16em] text-white/55">
-                      {site.dateShort}
-                    </p>
-                  </div>
-                  <div aria-hidden className="flex h-9 items-end gap-[2px]">
-                    {[3, 7, 2, 8, 4, 9, 3, 6, 2, 8, 5, 3, 9, 4, 7, 2, 8, 5].map((height, i) => (
-                      <span
-                        key={i}
-                        className="w-[2px] bg-white/70"
-                        style={{ height: `${height * 4}px` }}
-                      />
-                    ))}
-                  </div>
-                </div>
-
-                <div className="mt-5 flex items-center justify-between border-t border-white/10 pt-3">
-                  <span className="font-mono text-[9px] uppercase tracking-[0.16em] text-wec-yellow">
-                    IoT Lab · KIIT · Event dossier
-                  </span>
-                  <span className="font-mono text-[9px] uppercase tracking-[0.16em] text-white/55">
-                    #INV05
-                  </span>
-                </div>
-              </div>
+          <span
+            aria-hidden
+            className="absolute -bottom-4 -left-5 -z-10 h-full w-full rotate-[-5deg] bg-wec-yellow"
+          />
+          <div className="relative rotate-[2deg] bg-cream text-navy shadow-[0_30px_70px_rgba(2,10,30,0.45)] transition-transform duration-500 hover:rotate-0">
+            <div className="flex items-center justify-between bg-wec-red px-4 py-2.5 text-white">
+              <span className="font-mono text-[9px] font-bold uppercase tracking-[0.22em]">
+                Admit one · Innovance 5.0
+              </span>
+              <ScanLine size={14} />
             </div>
 
-          </TiltCard>
+            <div className="p-5 sm:p-6">
+              <div className="flex items-start justify-between gap-3">
+                <p className="font-mono text-[9px] font-bold uppercase leading-relaxed tracking-[0.18em] text-navy/60">
+                  KIIT University
+                  <br />
+                  Bhubaneswar, Odisha
+                </p>
+                <span className="bg-navy px-2 py-1 font-mono text-[8px] font-bold uppercase tracking-[0.16em] text-wec-yellow">
+                  #INV05
+                </span>
+              </div>
+
+              <p className="mt-5 font-display text-[4.6rem] font-black italic leading-[0.78] tracking-[-0.03em] text-navy sm:text-[5.4rem]">
+                9—10
+              </p>
+              <p className="font-display text-3xl font-black uppercase italic leading-none text-wec-red sm:text-4xl">
+                January 2027
+              </p>
+
+              <div className="my-5 border-t-2 border-dashed border-navy/25" />
+
+              <dl className="grid grid-cols-2 gap-x-4 gap-y-3">
+                {eventFacts.map((fact) => (
+                  <div key={fact.label}>
+                    <dt className="font-mono text-[8px] uppercase tracking-[0.18em] text-navy/50">
+                      {fact.label}
+                    </dt>
+                    <dd className="mt-0.5 font-mono text-[11px] font-bold uppercase leading-snug tracking-[0.04em] text-navy">
+                      {fact.value}
+                    </dd>
+                  </div>
+                ))}
+              </dl>
+
+              <div className="mt-5 flex items-end justify-between gap-4 border-t border-navy/15 pt-4">
+                <span className="font-mono text-[8px] font-bold uppercase tracking-[0.16em] text-navy/55">
+                  IoT Lab · KIIT
+                </span>
+                <span aria-hidden className="flex h-8 items-end gap-[2px]">
+                  {[3, 7, 2, 8, 4, 9, 3, 6, 2, 8, 5, 3, 9, 4, 7, 2, 8, 5, 3, 7].map(
+                    (height, i) => (
+                      <span
+                        key={i}
+                        className="w-[2px] bg-navy/75"
+                        style={{ height: `${height * 3.2}px` }}
+                      />
+                    ),
+                  )}
+                </span>
+              </div>
+            </div>
+          </div>
+
+          <span className="absolute -right-3 -top-5 grid h-20 w-20 rotate-6 place-items-center rounded-full border-2 border-cream bg-wec-red text-center text-white shadow-lg sm:-right-6 sm:h-24 sm:w-24">
+            <span className="font-display text-2xl font-black italic leading-none sm:text-3xl">
+              5th
+            </span>
+            <span className="mt-0.5 block font-mono text-[7px] font-bold uppercase tracking-[0.2em]">
+              edition
+            </span>
+          </span>
         </motion.div>
       </div>
 
-      <div className="border-t border-white/10 bg-black/35">
-        <Marquee duration={30} className="py-3">
-          <div className="flex items-center gap-8 pr-8">
+      <div className="relative border-t border-white/15 bg-navy/70">
+        <Marquee duration={34} className="py-2.5">
+          <div className="flex items-center gap-7 pr-7">
             {pillars.map((pillar, index) => (
               <span
                 key={`${pillar.title}-${index}`}
-                className="flex items-center gap-8 font-display text-2xl font-bold uppercase italic tracking-wide text-white/45"
+                className="flex items-center gap-7 font-display text-xl font-bold uppercase italic tracking-wide text-white/70 sm:text-2xl"
               >
                 {pillar.title}
-                <span className="text-wec-red">◆</span>
+                <span className="text-wec-yellow">✦</span>
               </span>
             ))}
           </div>

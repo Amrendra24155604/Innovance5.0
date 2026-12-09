@@ -1,115 +1,103 @@
-import { ArrowUpRight, GraduationCap, Users } from "lucide-react";
-import { innovanceFacts, site } from "@/lib/site";
+import { ArrowDown, ArrowUpRight } from "lucide-react";
+import { story } from "@/lib/site";
 import { Reveal } from "@/components/ui/reveal";
-import { SectionHeading } from "@/components/ui/section-heading";
-import { Spotlight } from "@/components/ui/spotlight";
 
 export function AboutInnovance() {
+  const [lead, accent] = story.headline.split(". ");
+
   return (
     <section
       id="innovance"
-      className="relative overflow-hidden border-b border-white/10 bg-panel py-20 sm:py-28"
+      className="relative overflow-hidden border-b border-navy/10 bg-cream py-20 text-navy sm:py-28"
     >
-      <div className="absolute inset-0 bg-grid opacity-[0.08]" />
-      <Spotlight className="-right-40 top-0" color="rgba(225,6,0,0.14)" />
-      <Spotlight className="-left-40 bottom-0" color="rgba(30,91,255,0.12)" delay={1.4} />
+      <div className="absolute inset-0 paper-grain opacity-70" />
+      <div className="pointer-events-none absolute -right-24 -top-24 h-80 w-80 rounded-full bg-wec-yellow/50 blur-[2px]" />
+      <div className="pointer-events-none absolute inset-y-0 left-0 w-2 bg-wec-red" />
+      <div className="pointer-events-none absolute bottom-0 right-0 h-48 w-48 bg-halftone-navy opacity-40" />
 
-      <div className="relative mx-auto grid max-w-7xl gap-12 px-4 sm:px-6 lg:grid-cols-[1.05fr_0.95fr] lg:items-start lg:gap-16 lg:px-8">
-        <div>
-          <SectionHeading
-            index="01"
-            kicker="About Innovance"
-            title={
-              <>
-                A student-run stage for <span className="text-wec-red">what comes next</span>
-              </>
-            }
-            description="Innovance is the flagship event of IoT Lab, KIIT — a student-run technology festival where builders, designers, speakers and performers share one campus stage."
-          />
-
-          <div className="mt-6 space-y-5">
-            <Reveal delay={0.08}>
-              <p className="max-w-2xl text-base leading-relaxed text-white/60">
-                Now in its fifth edition, Innovance has grown from a multi-domain campus fest
-                into a two-day programme built around a hackathon, a DJ night, a Game Dev event
-                or guest speaker, and a comedy close. Edition 5.0 runs {site.dates} at{" "}
-                {site.venue}.
-              </p>
-            </Reveal>
-            <Reveal delay={0.13}>
-              <p className="max-w-2xl text-base leading-relaxed text-white/60">
-                It is built by students, hosted by KIIT and open to the wider campus — a place
-                for people who ship, perform and think in public.
-              </p>
-            </Reveal>
+      <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <Reveal>
+          <div className="flex items-center gap-3">
+            <span className="font-mono text-[10px] font-bold tracking-[0.24em] text-wec-red">
+              01
+            </span>
+            <span className="h-px w-10 bg-wec-red" />
+            <span className="font-mono text-[10px] font-bold uppercase tracking-[0.24em] text-navy/55">
+              {story.kicker}
+            </span>
           </div>
 
-          <Reveal delay={0.18}>
-            <div className="mt-8 flex flex-wrap gap-3">
-              <a
-                href="#legacy"
-                className="inline-flex min-h-11 items-center gap-2 border border-white/20 px-4 font-mono text-[10px] uppercase tracking-[0.16em] text-white/70 transition-colors hover:border-wec-yellow hover:text-wec-yellow"
-              >
-                Read the legacy
-                <ArrowUpRight size={14} />
-              </a>
-              <a
-                href="#programme"
-                className="inline-flex min-h-11 items-center gap-2 border border-white/20 px-4 font-mono text-[10px] uppercase tracking-[0.16em] text-white/70 transition-colors hover:border-wec-blue hover:text-wec-blue"
-              >
-                See the programme
-                <ArrowUpRight size={14} />
-              </a>
-            </div>
-          </Reveal>
+          <h2 className="mt-5 max-w-5xl font-display text-[clamp(2.7rem,6.2vw,5.6rem)] font-black uppercase italic leading-[0.86] tracking-[-0.025em]">
+            {lead}.
+            <br />
+            <span className="bg-[linear-gradient(transparent_58%,#ffc93c_58%)]">{accent}</span>
+          </h2>
+        </Reveal>
+
+        <Reveal delay={0.1}>
+          <p className="mt-7 max-w-2xl text-base leading-relaxed text-navy/70 sm:text-lg">
+            {story.intro}
+          </p>
+        </Reveal>
+
+        <div className="mt-12 grid gap-x-8 gap-y-8 sm:grid-cols-3">
+          {story.chapters.map((chapter, index) => (
+            <Reveal key={chapter.number} delay={0.08 + index * 0.07}>
+              <div className="border-t-2 border-navy/25 pt-5">
+                <div className="flex items-center justify-between">
+                  <span className="font-mono text-[11px] font-bold tracking-[0.2em] text-wec-red">
+                    {chapter.number}
+                  </span>
+                  <span className="font-mono text-[8px] uppercase tracking-[0.18em] text-navy/45">
+                    {index === 0 ? "Why" : index === 1 ? "Who" : "What"}
+                  </span>
+                </div>
+                <h3 className="mt-3 font-display text-3xl font-black uppercase italic leading-none">
+                  {chapter.title}
+                </h3>
+                <p className="mt-2.5 text-sm leading-relaxed text-navy/70">{chapter.body}</p>
+              </div>
+            </Reveal>
+          ))}
         </div>
 
-        <Reveal delay={0.12}>
-          <div className="relative overflow-hidden border border-white/10 bg-[#080d16]/85">
-            <span className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-wec-red via-wec-yellow to-wec-blue" />
-            <div className="flex items-center justify-between border-b border-white/10 px-5 py-4">
-              <p className="font-mono text-[10px] font-bold uppercase tracking-[0.22em] text-wec-yellow">
-                At a glance
-              </p>
-              <span className="font-mono text-[9px] uppercase tracking-[0.18em] text-white/40">
-                Edition 05
-              </span>
-            </div>
-
-            <div className="grid grid-cols-2 gap-px bg-white/10">
-              {innovanceFacts.map((fact) => (
-                <div key={fact.label} className="bg-[#080d16] p-5">
-                  <p className="font-mono text-[9px] uppercase tracking-[0.18em] text-white/40">
-                    {fact.label}
-                  </p>
-                  <p className="mt-2 font-display text-2xl font-black uppercase italic leading-tight text-white">
-                    {fact.value}
-                  </p>
-                </div>
-              ))}
-            </div>
-
-            <div className="space-y-3 border-t border-white/10 p-5">
-              <div className="flex items-start gap-3">
-                <GraduationCap size={16} className="mt-0.5 shrink-0 text-wec-red" />
-                <p className="text-sm leading-relaxed text-white/55">
-                  Organised by IoT Lab, School of Computer Engineering.
-                </p>
-              </div>
-              <div className="flex items-start gap-3">
-                <Users size={16} className="mt-0.5 shrink-0 text-wec-blue" />
-                <p className="text-sm leading-relaxed text-white/55">
-                  Built for 40,000+ students across the KIIT campus.
-                </p>
-              </div>
-            </div>
-
-            <div className="border-t border-white/10 bg-white/[0.025] px-5 py-3 font-mono text-[9px] uppercase tracking-[0.18em] text-white/45">
-              Built by students · Hosted by KIIT
-            </div>
+        <Reveal delay={0.15}>
+          <div className="mt-12 flex flex-col gap-5 border-t border-navy/15 pt-6 sm:flex-row sm:items-center sm:justify-between">
+            <p className="max-w-xl font-display text-xl font-bold uppercase italic leading-tight text-navy/80 sm:text-2xl">
+              Fifth edition. Same promise: leave with something you made.
+            </p>
+            <a
+              href="#legacy"
+              className="inline-flex min-h-11 w-fit items-center gap-2 bg-navy px-5 font-mono text-[10px] font-bold uppercase tracking-[0.16em] text-cream transition-colors hover:bg-wec-red"
+            >
+              Read the legacy
+              <ArrowDown size={14} />
+            </a>
           </div>
         </Reveal>
       </div>
+
+      <div className="pointer-events-none absolute right-6 top-24 hidden xl:block">
+        <div className="grid h-36 w-36 rotate-12 place-items-center rounded-full bg-wec-red text-center text-cream shadow-[8px_8px_0_#071a3d]">
+          <span>
+            <span className="block font-mono text-[8px] font-bold uppercase tracking-[0.22em] text-wec-yellow">
+              Building
+            </span>
+            <span className="mt-1 block font-display text-3xl font-black italic leading-none">
+              Since
+            </span>
+            <span className="block font-display text-5xl font-black italic leading-none">2016</span>
+          </span>
+        </div>
+      </div>
+
+      <a
+        href="#lab"
+        aria-label="Continue to the lab"
+        className="absolute bottom-6 right-6 hidden h-10 w-10 place-items-center border border-navy/20 text-navy/50 transition-colors hover:border-wec-red hover:text-wec-red sm:grid"
+      >
+        <ArrowUpRight size={16} />
+      </a>
     </section>
   );
 }

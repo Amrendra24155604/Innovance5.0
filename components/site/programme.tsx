@@ -1,106 +1,133 @@
-import { CalendarCheck, Clock3 } from "lucide-react";
+import { CalendarCheck, Clock3, MapPin } from "lucide-react";
 import { hackathonRounds, programmeDays, programmeNote } from "@/lib/site";
 import { Reveal } from "@/components/ui/reveal";
-import { SectionHeading } from "@/components/ui/section-heading";
-import { Spotlight } from "@/components/ui/spotlight";
+
+const roundAccents = ["#f43a2f", "#ffc93c", "#2f63ff"];
 
 export function Programme() {
   return (
     <section
       id="programme"
-      className="relative overflow-hidden border-b border-white/10 bg-[#070b13] py-20 sm:py-28"
+      className="relative overflow-hidden border-b border-navy/10 bg-cream py-20 text-navy sm:py-28"
     >
-      <div className="absolute inset-0 bg-grid-fine opacity-[0.12]" />
-      <Spotlight className="-left-40 top-0" color="rgba(225,6,0,0.14)" />
-      <Spotlight className="-right-40 bottom-0" color="rgba(30,91,255,0.14)" delay={1.4} />
+      <div className="absolute inset-0 paper-grain opacity-70" />
+      <div className="pointer-events-none absolute inset-y-0 right-0 w-2 bg-wec-blue" />
 
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
-          <SectionHeading
-            index="03 / B"
-            kicker="The two-day programme"
-            title={
-              <>
-                Two days. <span className="text-wec-red">One stage.</span>
-              </>
-            }
-            description="The dates are locked. The run of show is taking shape around a hackathon, a DJ night, a Game Dev event or guest speaker, and a comedy close."
-          />
-          <Reveal delay={0.1} className="shrink-0">
-            <div className="flex items-center gap-3 border-l-2 border-wec-yellow pl-4">
-              <CalendarCheck size={18} className="shrink-0 text-wec-yellow" />
-              <span className="font-mono text-[10px] uppercase leading-relaxed tracking-[0.16em] text-white/55">
+          <Reveal>
+            <div className="flex items-center gap-3">
+              <span className="font-mono text-[10px] font-bold tracking-[0.24em] text-wec-red">
+                05
+              </span>
+              <span className="h-px w-10 bg-wec-red" />
+              <span className="font-mono text-[10px] font-bold uppercase tracking-[0.24em] text-navy/55">
+                The programme
+              </span>
+            </div>
+            <h2 className="mt-5 max-w-3xl font-display text-5xl font-black uppercase italic leading-[0.86] tracking-[-0.02em] sm:text-6xl lg:text-7xl">
+              Two days,
+              <br />
+              <span className="text-wec-red">mapped.</span>
+            </h2>
+          </Reveal>
+
+          <Reveal delay={0.1}>
+            <div className="flex items-center gap-3 border-l-2 border-wec-red pl-4">
+              <CalendarCheck size={18} className="shrink-0 text-wec-red" />
+              <span className="font-mono text-[10px] uppercase leading-relaxed tracking-[0.14em] text-navy/65">
                 9–10 January 2027
                 <br />
-                <span className="text-white/40">Run of show provisional</span>
+                <span className="text-navy/45">Run of show provisional</span>
               </span>
             </div>
           </Reveal>
         </div>
 
-        <div className="mt-12 grid gap-4 lg:grid-cols-2">
+        <div className="mt-12 grid gap-5 lg:grid-cols-2">
           {programmeDays.map((day, index) => (
             <Reveal key={day.day} delay={index * 0.1} className="h-full">
-              <div className="group relative flex h-full flex-col overflow-hidden border border-white/10 bg-white/[0.025] p-5 transition-colors hover:border-white/25 sm:p-7">
-                <span
-                  className="mb-5 block h-1 w-full"
-                  style={{ backgroundColor: day.accent }}
-                />
-                <div className="flex items-start justify-between gap-4">
-                  <div>
-                    <p
-                      className="font-mono text-[10px] font-bold uppercase tracking-[0.22em]"
-                      style={{ color: day.accent }}
-                    >
-                      {day.day}
-                    </p>
-                    <p className="mt-1 font-mono text-[9px] uppercase tracking-[0.18em] text-white/45">
-                      {day.weekday} · {day.date}
-                    </p>
-                  </div>
+              <div
+                className="group relative flex h-full flex-col bg-paper shadow-[8px_8px_0_rgba(6,20,47,0.08)]"
+                style={{ borderTop: `6px solid ${day.accent}` }}
+              >
+                <div className="relative overflow-hidden border-b border-navy/12 p-5 sm:p-6">
                   <span
                     aria-hidden
-                    className="font-display text-6xl font-black italic leading-none text-white/10 sm:text-7xl"
-                    style={{ WebkitTextStroke: `1px ${day.accent}44` }}
+                    className="pointer-events-none absolute -right-2 -top-7 font-display text-[7rem] font-black italic leading-none text-navy/8 sm:text-[8rem]"
+                    style={{ WebkitTextStroke: `1.5px ${day.accent}55` }}
                   >
                     0{index + 1}
                   </span>
+
+                  <div className="relative">
+                    <div className="flex items-center justify-between gap-3">
+                      <p
+                        className="font-mono text-[10px] font-bold uppercase tracking-[0.22em]"
+                        style={{ color: day.accent }}
+                      >
+                        {day.day}
+                      </p>
+                      <p className="font-mono text-[9px] uppercase tracking-[0.16em] text-navy/50">
+                        {day.weekday} · {day.date}
+                      </p>
+                    </div>
+                    <p className="mt-3 max-w-[22ch] font-display text-3xl font-black uppercase italic leading-[0.92]">
+                      {day.summary}
+                    </p>
+                    <p className="mt-3 flex items-center gap-2 font-mono text-[9px] font-bold uppercase tracking-[0.12em] text-navy/55">
+                      <MapPin size={12} className="shrink-0" style={{ color: day.accent }} />
+                      {day.venue}
+                    </p>
+                  </div>
                 </div>
 
-                <p className="mt-5 font-display text-2xl font-bold uppercase italic leading-tight text-white">
-                  {day.summary}
-                </p>
-
-                <div className="mt-6 border-t border-white/10">
+                <div className="flex-1">
                   {day.blocks.map((block) => (
                     <div
-                      key={block.title}
-                      className="grid grid-cols-[76px_1fr] gap-4 border-b border-white/8 py-4 last:border-b-0 sm:grid-cols-[96px_1fr]"
+                      key={`${block.time}-${block.title}`}
+                      className="grid grid-cols-[62px_1fr] gap-3 border-b border-navy/10 px-5 py-3.5 last:border-b-0 sm:px-6"
                     >
-                      <p className="pt-0.5 font-mono text-[10px] font-bold uppercase leading-relaxed tracking-[0.08em]" style={{ color: day.accent }}>
+                      <p
+                        className="pt-0.5 font-mono text-[11px] font-bold leading-relaxed tracking-[0.02em]"
+                        style={{ color: day.accent }}
+                      >
                         {block.time}
                       </p>
                       <div className="min-w-0">
-                        <div className="flex flex-wrap items-center gap-2">
-                          <h3 className="font-display text-xl font-bold uppercase italic leading-none text-white/85">
-                            {block.title}
-                          </h3>
-                          {block.tag ? (
-                            <span className="border border-white/15 bg-white/[0.03] px-1.5 py-0.5 font-mono text-[8px] uppercase tracking-[0.12em] text-white/45">
-                              {block.tag}
-                            </span>
-                          ) : null}
-                        </div>
-                        <p className="mt-1.5 text-sm leading-relaxed text-white/50">
+                        <h3 className="font-display text-lg font-bold uppercase italic leading-tight text-navy">
+                          {block.title}
+                        </h3>
+                        <p className="mt-0.5 text-[13px] leading-relaxed text-navy/65">
                           {block.description}
                         </p>
+                        {block.tag || block.venue ? (
+                          <div className="mt-1.5 flex flex-wrap gap-1.5">
+                            {block.tag ? (
+                              <span className="border border-navy/15 bg-navy/[0.035] px-1.5 py-0.5 font-mono text-[8px] font-bold uppercase tracking-[0.1em] text-navy/55">
+                                {block.tag}
+                              </span>
+                            ) : null}
+                            {block.venue ? (
+                              <span
+                                className="border px-1.5 py-0.5 font-mono text-[8px] font-bold uppercase tracking-[0.1em]"
+                                style={{
+                                  borderColor: `${day.accent}55`,
+                                  color: day.accent,
+                                }}
+                              >
+                                {block.venue}
+                              </span>
+                            ) : null}
+                          </div>
+                        ) : null}
                       </div>
                     </div>
                   ))}
                 </div>
 
                 {day.footer ? (
-                  <p className="mt-auto border-t border-white/10 pt-4 font-mono text-[9px] uppercase leading-relaxed tracking-[0.14em] text-white/40">
+                  <p className="border-t border-navy/12 px-5 py-3 font-mono text-[8px] font-bold uppercase tracking-[0.14em] text-navy/45 sm:px-6">
                     {day.footer}
                   </p>
                 ) : null}
@@ -110,42 +137,40 @@ export function Programme() {
         </div>
 
         <Reveal delay={0.1}>
-          <div className="mt-6 overflow-hidden border border-white/10">
-            <div className="flex flex-col gap-3 border-b border-white/10 bg-white/[0.025] px-5 py-4 sm:flex-row sm:items-center sm:justify-between sm:px-6">
+          <div className="mt-6 overflow-hidden bg-navy text-white">
+            <div className="flex flex-col gap-3 border-b border-white/10 px-5 py-4 sm:flex-row sm:items-center sm:justify-between sm:px-6">
               <div>
-                <p className="font-mono text-[10px] font-bold uppercase tracking-[0.2em] text-wec-yellow">
-                  Hackathon format
+                <p className="font-mono text-[9px] font-bold uppercase tracking-[0.22em] text-wec-yellow">
+                  The hackathon
                 </p>
-                <p className="mt-1 font-display text-2xl font-bold uppercase italic leading-tight text-white">
-                  Two on-ground rounds + one online final
+                <p className="mt-1 font-display text-2xl font-bold uppercase italic leading-tight">
+                  Two on-ground rounds, one weekend
                 </p>
               </div>
-              <span className="inline-flex items-center gap-2 font-mono text-[9px] uppercase tracking-[0.16em] text-white/50">
+              <span className="inline-flex items-center gap-2 font-mono text-[9px] uppercase tracking-[0.14em] text-white/65">
                 <Clock3 size={13} className="text-wec-red" />
-                12:00–18:30 · 30-min break
+                11:00 — 17:15 · Campus 17
               </span>
             </div>
 
-            <div className="grid gap-px bg-white/10 sm:grid-cols-2 lg:grid-cols-4">
+            <div className="grid gap-px bg-white/10 sm:grid-cols-3">
               {hackathonRounds.map((round, index) => (
-                <div key={round.round} className="bg-carbon/90 p-5">
+                <div key={round.round} className="bg-navy p-5">
                   <div className="flex items-center justify-between gap-3">
                     <p
                       className="font-mono text-[9px] font-bold uppercase tracking-[0.18em]"
-                      style={{
-                        color: ["#E10600", "#FFD400", "#1E5BFF", "#F3F5FA"][index],
-                      }}
+                      style={{ color: roundAccents[index] }}
                     >
                       {round.round}
                     </p>
-                    <span className="font-mono text-[8px] uppercase tracking-[0.14em] text-white/35">
+                    <span className="font-mono text-[8px] uppercase tracking-[0.12em] text-white/40">
                       {round.mode}
                     </span>
                   </div>
-                  <p className="mt-5 font-display text-3xl font-black italic leading-none text-white">
+                  <p className="mt-4 font-display text-3xl font-black italic leading-none text-white">
                     {round.time}
                   </p>
-                  <p className="mt-2 font-mono text-[9px] uppercase tracking-[0.14em] text-white/45">
+                  <p className="mt-2 font-mono text-[9px] uppercase tracking-[0.12em] text-white/50">
                     {round.note}
                   </p>
                 </div>
@@ -155,11 +180,11 @@ export function Programme() {
         </Reveal>
 
         <Reveal delay={0.15}>
-          <div className="mt-4 flex items-start gap-3 border border-white/10 bg-white/[0.025] p-4">
-            <span className="mt-0.5 grid h-7 w-7 shrink-0 place-items-center border border-wec-yellow/40 bg-wec-yellow/10 text-wec-yellow">
+          <div className="mt-4 flex items-start gap-3 border-2 border-navy/15 bg-wec-yellow/50 p-4">
+            <span className="mt-0.5 grid h-7 w-7 shrink-0 place-items-center bg-navy text-wec-yellow">
               <Clock3 size={13} />
             </span>
-            <p className="text-sm leading-relaxed text-white/55">{programmeNote}</p>
+            <p className="text-sm leading-relaxed text-navy/75">{programmeNote}</p>
           </div>
         </Reveal>
       </div>

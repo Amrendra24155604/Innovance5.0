@@ -25,38 +25,37 @@ const jetbrains = JetBrains_Mono({
 export const metadata: Metadata = {
   title: "Innovance 5.0 — 9 & 10 January 2027 | IoT Lab, KIIT",
   description:
-    "Innovance 5.0, the flagship event of IoT Lab, KIIT. 9 & 10 January 2027 at KIIT University, Bhubaneswar. A two-day hackathon, DJ night, Game Dev event or guest speaker, and comedy close.",
+    "Innovance 5.0, the flagship event of IoT Lab, KIIT. 9 & 10 January 2027 at KIIT University, Bhubaneswar. Two days of hackathon, game dev, EDM night and a social close.",
   keywords: [
     "Innovance",
     "Innovance 5.0",
     "IoT Lab KIIT",
     "KIIT",
     "KIIT University",
-    "sponsorship",
     "event brochure",
     "Bhubaneswar",
     "tech event",
     "hackathon",
-    "DJ night",
     "game dev",
-    "comedy night",
+    "EDM night",
+    "social night",
   ],
   openGraph: {
     title: "Innovance 5.0 — 9 & 10 January 2027 | IoT Lab, KIIT",
     description:
-      "Two days of hackathon rounds, a DJ night, a Game Dev event or guest speaker, and comedy at KIIT University, Bhubaneswar.",
+      "Two days of building, shipping and showing up: hackathon, game dev, EDM night and a social close at KIIT University, Bhubaneswar.",
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
     title: "Innovance 5.0 — 9 & 10 January 2027 | IoT Lab, KIIT",
     description:
-      "Two days of hackathon rounds, a DJ night, a Game Dev event or guest speaker, and comedy at KIIT University, Bhubaneswar.",
+      "Two days of building, shipping and showing up: hackathon, game dev, EDM night and a social close at KIIT University, Bhubaneswar.",
   },
 };
 
 export const viewport: Viewport = {
-  themeColor: "#05070d",
+  themeColor: "#06142f",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

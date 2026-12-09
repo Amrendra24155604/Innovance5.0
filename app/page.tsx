@@ -1,6 +1,7 @@
 import { AboutInnovance } from "@/components/site/about-innovance";
 import { Contact } from "@/components/site/contact";
 import { CredibilityBand } from "@/components/site/credibility-band";
+import { Experience } from "@/components/site/experience";
 import { Footer } from "@/components/site/footer";
 import { Lab } from "@/components/site/lab";
 import { Legacy } from "@/components/site/legacy";
@@ -11,7 +12,6 @@ import { RecentEvents } from "@/components/site/recent-events";
 import { SiteNav } from "@/components/site/site-nav";
 import { SponsorHero } from "@/components/site/sponsor-hero";
 import { TopTicker } from "@/components/site/top-ticker";
-import { WhySponsor } from "@/components/site/why-sponsor";
 
 export default function Home() {
   return (
@@ -20,14 +20,14 @@ export default function Home() {
       <SiteNav />
       <main id="main">
         <SponsorHero />
-        <AboutInnovance />
         <CredibilityBand />
+        <AboutInnovance />
         <Lab />
         <Legacy />
         <NextChapter />
         <Programme />
+        <Experience />
         <RecentEvents />
-        <WhySponsor />
         <Packages />
         <Contact />
       </main>

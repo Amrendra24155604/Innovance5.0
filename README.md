@@ -4,24 +4,25 @@ An event site for **Innovance 5.0**, the flagship event of **IoT Lab, KIIT**.
 
 > **9 & 10 January 2027 · KIIT University, Bhubaneswar**
 
-The site introduces the event, the institutions behind it, the people and the lab,
-the Innovance legacy, the two-day programme, the track record and the partnership
-options. It is frontend-only: there is no registration, payment or backend
-integration.
+The site introduces the event, the story behind it, the lab that builds it, the
+Innovance legacy, the two-day programme, the prize and career outcomes, the track
+record and the partnership options. It is frontend-only: there is no registration,
+payment or backend integration.
 
 ## Sections
 
-- **Hero** — event dossier, event countdown and key facts
-- **About Innovance** — what the event is, key facts and audience
-- **Credibility** — headline numbers across KIIT, KISS and IoT Lab
-- **IoT Lab** — the team, its numbers and 11 technical/non-technical domains
+- **Hero** — blue poster hero, ticket card, countdown and key facts
+- **Credibility** — event and lab numbers at a glance
+- **The story** — why Innovance exists: the gap, the lab and the stage
+- **IoT Lab** — origins, founders, numbers and 11 technical/non-technical domains
 - **Legacy** — Innovance 1.0, 2.0 and 4.0
-- **Innovance 5.0** — the four headline acts and event facts
-- **Programme** — Day 1 hackathon and DJ night; Day 2 Game Dev/guest speaker and comedy
+- **Lineup** — hackathon, Game Dev + speaker, EDM Night, Social Night
+- **Programme** — exact Day 1 and Day 2 timings, venues and hackathon rounds
+- **What you take home** — ₹30,000 prize, certificates, internships, career
+  objectives and the invited guest
 - **Track record** — recent events including GreyHat, Encode, Ideathon and E-MUN
-- **Why partner** — five reasons to partner, with proof points
-- **Packages** — primary and secondary partnership tiers, benefits and other options
-- **Contact** — seven team contacts, email, website and address
+- **Partners** — proof points, primary and secondary tiers, benefits and options
+- **Contact** — coordinators, email, website and address
 - **KIIT page** (`/kiit`) — KIIT and KISS profiles plus Dr. Achyuta Samanta
 
 ## Programme
@@ -29,10 +30,14 @@ integration.
 The event dates are confirmed for **9 & 10 January 2027**. The run of show is
 provisional and may shift:
 
-- **Day 1:** opening performances from 11:00, hackathon from 12:00 with a 30-minute
-  break at 14:00, then a DJ night.
-- **Hackathon:** two on-ground rounds plus an online final round.
-- **Day 2:** Game Dev event / guest speaker in the first half, comedian in the second.
+- **Day 1:** arrival at 09:00, opening performances at 10:00, hackathon rounds
+  11:00–13:00 and 14:30–17:15, then EDM Night at Campus 13 Indoor Stadium.
+- **Day 2:** arrival at 09:00, Game Dev + guest speaker from 10:30, lunch and pass
+  distribution, Operations & Management, prize distribution, then Social Night at
+  Campus 6 Auditorium.
+- **Hackathon:** two on-ground rounds at Campus 17 with a lunch break between them.
+- **Prize:** ₹30,000 for the winning participant, plus certificates and sponsor
+  internship opportunities.
 
 Edit the schedule in `lib/site.ts` (`programmeDays`, `hackathonRounds`) and the
 section component in `components/site/programme.tsx`.
@@ -97,10 +102,12 @@ lib/
 
 ## Design notes
 
-The visual language is a dark editorial dossier: carbon backgrounds, hairline
-borders, condensed italic display type, monospaced metadata and red/blue/yellow
-accents. Motion is used for scroll reveals, spotlights, count-ups and card tilt,
-and is kept subtle for readability.
+The visual language is a blue-first event poster: royal-blue hero, cream paper
+spreads, deep-navy chapters, full-bleed colour blocks, halftone textures, oversized
+condensed italic type, ticket and sticker motifs, and red/yellow accents. Sections
+alternate between navy, cream and yellow so the page reads as a story rather than a
+dark information dump. Motion is used for scroll reveals, spotlights, count-ups and
+card tilt, and is kept subtle for readability.
 
 The layout is responsive from 320 px upward and tested at 390 px and 1440 px.
 

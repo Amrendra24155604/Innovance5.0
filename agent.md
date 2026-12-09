@@ -13,17 +13,21 @@ A frontend-only **event brochure** for **Innovance 5.0**, the flagship event of
 - Audience: students, partners and campus stakeholders
 - There is no backend, authentication, payment flow or registration form
 
-The home page tells the story in this order: hero/dossier → about Innovance →
-credibility → IoT Lab → Innovance legacy → Innovance 5.0 → two-day programme →
-track record → why partner → packages → contact. KIIT and KISS profiles and the
-founder story live on a separate `/kiit` page.
+The home page tells the story in this order: blue poster hero → credibility strip →
+the story → IoT Lab → Innovance legacy → lineup → two-day programme → what you
+take home (prizes, careers, guest) → track record → partners → contact. KIIT and
+KISS profiles and the founder story live on a separate `/kiit` page.
 
 ### Programme
 
 - Dates are confirmed: **9 & 10 January 2027**.
-- Day 1: opening performances, hackathon, DJ night.
-- Hackathon: two on-ground rounds with a 30-minute break, plus an online third round.
-- Day 2: Game Dev event / guest speaker in the first half, comedian in the second.
+- Day 1: arrival at 09:00, opening performances at 10:00, hackathon rounds
+  11:00–13:00 and 14:30–17:15, EDM Night at 18:00 at Campus 13 Indoor Stadium.
+- Day 2: arrival at 09:00, start at 10:15, Game Dev + guest speaker
+  10:30–14:00, lunch and pass distribution 14:15–16:00, Operations & Management
+  16:00, prize distribution 17:00, Social Night at 18:00 at Campus 6 Auditorium.
+- Day 1 uses Campus 17 Auditorium and nine classrooms; day 2 uses lecture halls
+  C-011, C-012 and C-013.
 - The run of show is provisional; keep the “timings may change” note visible when
   editing.
 
@@ -76,10 +80,11 @@ lib/
 contact and link lives there. Edit it instead of hard-coding copy in components.
 
 Key exports: `site`, `navLinks`, `ticker`, `credibility`, `kiit`, `kiss`,
-`founder`, `lab`, `editions`, `legacyCallout`, `pillars`, `eventFacts`,
-`programmeDays`, `hackathonRounds`, `programmeNote`, `recentEvents`, `labNumbers`,
-`sponsorReasons`, `sponsorProof`, `primaryTiers`, `primaryBenefits`,
-`secondaryTiers`, `secondaryBenefits`, `otherOptions`, `contacts`.
+`founder`, `lab`, `story`, `objectives`, `editions`, `legacyCallout`, `pillars`,
+`eventFacts`, `programmeDays`, `hackathonRounds`, `programmeNote`, `experience`,
+`guest`, `recentEvents`, `labNumbers`, `sponsorProof`, `primaryTiers`,
+`primaryBenefits`, `secondaryTiers`, `secondaryBenefits`, `otherOptions`,
+`contacts`.
 
 When adding a section:
 
@@ -91,20 +96,24 @@ When adding a section:
 
 ## Design system
 
-- Palette: carbon `#05070d`, panel `#0b101a`, red `#e10600`, blue `#1e5bff`,
-  yellow `#ffd400`, off-white `#f3f5fa`.
-- Tailwind tokens: `bg-carbon`, `bg-panel`, `text-wec-red`, `text-wec-blue`,
-  `text-wec-yellow`, `border-white/10`, etc.
+- Palette: deep navy `#06142f`, royal blue `#1c50e6`, bright blue `#2f63ff`,
+  poster red `#f43a2f`, warm yellow `#ffc93c`, cream `#f7f1e4`, paper
+  `#fdf9f0`, off-white `#f6f1e6`.
+- Tailwind tokens: `bg-navy`, `bg-panel`, `bg-royal`, `bg-cream`, `bg-paper`,
+  `text-wec-red`, `text-wec-blue`, `text-wec-yellow`, `border-white/10`, etc.
 - Fonts: Barlow Condensed (`font-display`, heavy italic uppercase), Space Grotesk
   (`font-sans`, body), JetBrains Mono (`font-mono`, labels and metadata).
-- Visual language: sharp corners, hairline borders, grid/noise textures, oversized
-  condensed type, numbered section kickers, red/blue/yellow accents.
+- Visual language: blue-first event poster. Full-bleed colour blocks, cream paper
+  spreads, halftone textures, oversized condensed type, ticket/sticker motifs,
+  numbered chapters, red/blue/yellow accents.
+- Alternate navy and cream sections so the page never becomes a dark information
+  dump; use yellow for the payoff and contact sections as a jolt.
 - Motion: scroll reveals via `Reveal`, spotlights via `Spotlight`, 3D tilt via
   `TiltCard`, animated numbers via `CountUp`. Keep animation subtle and respect
   `prefers-reduced-motion`.
-- Section pattern: `<section id="…" className="relative overflow-hidden border-b border-white/10 bg-carbon|bg-panel py-20 sm:py-28">`
+- Section pattern: `<section id="…" className="relative overflow-hidden … py-20 sm:py-28">`
   with an absolutely positioned texture/spotlight layer and a `relative` content
-  wrapper. Use `SectionHeading` for numbered headings.
+  wrapper. Use the matching section number and a short kicker.
 
 ## Coding conventions
 

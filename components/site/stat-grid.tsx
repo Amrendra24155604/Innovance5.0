@@ -6,10 +6,12 @@ export function StatGrid({
   stats,
   className,
   compact = false,
+  animate = true,
 }: {
   stats: Stat[];
   className?: string;
   compact?: boolean;
+  animate?: boolean;
 }) {
   return (
     <div className={cn("grid grid-cols-2 gap-px border border-white/10 bg-white/10", className)}>
@@ -28,8 +30,10 @@ export function StatGrid({
               compact ? "text-3xl sm:text-4xl" : "text-4xl sm:text-5xl",
             )}
           >
-            {stat.count !== undefined ? (
+            {animate && stat.count !== undefined ? (
               <CountUp value={stat.count} suffix={stat.suffix} />
+            ) : stat.count !== undefined ? (
+              `${stat.count.toLocaleString("en-IN")}${stat.suffix ?? ""}`
             ) : (
               stat.value
             )}

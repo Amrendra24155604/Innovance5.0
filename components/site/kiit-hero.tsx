@@ -10,14 +10,14 @@ const institutionCards = [
     fullName: kiit.fullName,
     stat: "40,000+",
     label: "students",
-    accent: "#E10600",
+    accent: "#f43a2f",
   },
   {
     name: kiss.name,
     fullName: kiss.fullName,
     stat: "80,000",
     label: "learners",
-    accent: "#1E5BFF",
+    accent: "#2f63ff",
   },
 ];
 
@@ -25,9 +25,9 @@ export function KiitHero() {
   return (
     <section className="relative isolate overflow-hidden border-b border-white/10 bg-carbon">
       <div className="absolute inset-0 -z-20 bg-grid opacity-[0.12]" />
-      <div className="absolute inset-0 -z-20 bg-[radial-gradient(circle_at_20%_20%,rgba(225,6,0,0.14),transparent_40%),radial-gradient(circle_at_85%_70%,rgba(30,91,255,0.14),transparent_42%)]" />
-      <Spotlight className="-left-52 top-0 -z-10" color="rgba(225,6,0,0.2)" />
-      <Spotlight className="-right-40 bottom-0 -z-10" color="rgba(30,91,255,0.2)" delay={1.4} />
+      <div className="absolute inset-0 -z-20 bg-[radial-gradient(circle_at_20%_20%,rgba(244,58,47,0.16),transparent_40%),radial-gradient(circle_at_85%_70%,rgba(47,99,255,0.18),transparent_42%)]" />
+      <Spotlight className="-left-52 top-0 -z-10" color="rgba(244,58,47,0.22)" />
+      <Spotlight className="-right-40 bottom-0 -z-10" color="rgba(47,99,255,0.24)" delay={1.4} />
 
       <div className="pointer-events-none absolute right-[-2%] top-[8%] hidden select-none lg:block">
         <span className="text-outline-faint font-display text-[20rem] font-black italic leading-none">
@@ -77,7 +77,7 @@ export function KiitHero() {
               {institutionCards.map((institution) => (
                 <div
                   key={institution.name}
-                  className="relative overflow-hidden border border-white/10 bg-[#080d16]/85 p-5"
+                  className="relative overflow-hidden border border-white/10 bg-white/[0.04] p-5"
                 >
                   <span
                     className="absolute inset-y-0 left-0 w-1"

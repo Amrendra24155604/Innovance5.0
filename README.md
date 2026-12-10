@@ -5,9 +5,9 @@ An event site for **Innovance 5.0**, the flagship event of **IoT Lab, KIIT**.
 > **9 & 10 January 2027 · KIIT University, Bhubaneswar**
 
 The site introduces the event, the story behind it, the lab that builds it, the
-Innovance legacy, the two-day programme, the prize and career outcomes, the track
-record and the partnership options. It is frontend-only: there is no registration,
-payment or backend integration.
+Innovance legacy, the lineup, the prize and career outcomes, the track record and
+the partnership options. It is frontend-only: there is no registration, payment or
+backend integration.
 
 ## Sections
 
@@ -17,30 +17,25 @@ payment or backend integration.
 - **IoT Lab** — origins, founders, numbers and 11 technical/non-technical domains
 - **Legacy** — Innovance 1.0, 2.0 and 4.0
 - **Lineup** — hackathon, Game Dev + speaker, EDM Night, Social Night
-- **Programme** — exact Day 1 and Day 2 timings, venues and hackathon rounds
-- **What you take home** — ₹30,000 prize, certificates, internships, career
-  objectives and the invited guest
+- **What you take home** — ₹30,000 prize, certificates, internships and career
+  objectives
 - **Track record** — recent events including GreyHat, Encode, Ideathon and E-MUN
 - **Partners** — proof points, primary and secondary tiers, benefits and options
 - **Contact** — coordinators, email, website and address
 - **KIIT page** (`/kiit`) — KIIT and KISS profiles plus Dr. Achyuta Samanta
 
-## Programme
+## Event facts
 
-The event dates are confirmed for **9 & 10 January 2027**. The run of show is
-provisional and may shift:
-
-- **Day 1:** arrival at 09:00, opening performances at 10:00, hackathon rounds
-  11:00–13:00 and 14:30–17:15, then EDM Night at Campus 13 Indoor Stadium.
-- **Day 2:** arrival at 09:00, Game Dev + guest speaker from 10:30, lunch and pass
-  distribution, Operations & Management, prize distribution, then Social Night at
+- Dates: **9 & 10 January 2027** at KIIT University, Bhubaneswar.
+- **Day 1:** Campus 17 Auditorium and nine classrooms, closing with EDM Night at
+  Campus 13 Indoor Stadium.
+- **Day 2:** Lecture halls C-011, C-012 and C-013, closing with Social Night at
   Campus 6 Auditorium.
-- **Hackathon:** two on-ground rounds at Campus 17 with a lunch break between them.
 - **Prize:** ₹30,000 for the winning participant, plus certificates and sponsor
   internship opportunities.
 
-Edit the schedule in `lib/site.ts` (`programmeDays`, `hackathonRounds`) and the
-section component in `components/site/programme.tsx`.
+The site intentionally does not publish a run-of-show or event timings. Lineup
+copy and key facts live in `lib/site.ts` (`pillars`, `eventFacts`).
 
 ## Tech stack
 

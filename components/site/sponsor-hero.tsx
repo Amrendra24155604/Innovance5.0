@@ -77,10 +77,10 @@ export function SponsorHero() {
           <div className="mt-8 flex flex-col gap-3 sm:flex-row">
             <button
               type="button"
-              onClick={() => scrollTo("programme")}
+              onClick={() => scrollTo("experience")}
               className="inline-flex min-h-12 items-center justify-center gap-2 bg-wec-yellow px-6 font-display text-lg font-bold uppercase italic tracking-wide text-navy transition-colors hover:bg-white"
             >
-              See the programme
+              See the prizes
               <ArrowDown size={17} strokeWidth={2.8} />
             </button>
             <button

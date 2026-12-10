@@ -24,7 +24,7 @@ export function RecentEvents() {
           <Reveal>
             <div className="flex items-center gap-3">
               <span className="font-mono text-[10px] font-bold tracking-[0.24em] text-wec-yellow">
-                07
+                06
               </span>
               <span className="h-px w-10 bg-wec-yellow" />
               <span className="font-mono text-[10px] font-bold uppercase tracking-[0.24em] text-white/55">

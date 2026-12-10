@@ -14,22 +14,19 @@ A frontend-only **event brochure** for **Innovance 5.0**, the flagship event of
 - There is no backend, authentication, payment flow or registration form
 
 The home page tells the story in this order: blue poster hero → credibility strip →
-the story → IoT Lab → Innovance legacy → lineup → two-day programme → what you
-take home (prizes, careers, guest) → track record → partners → contact. KIIT and
-KISS profiles and the founder story live on a separate `/kiit` page.
+the story → IoT Lab → Innovance legacy → lineup → what you take home (prizes and
+careers) → track record → partners → contact. KIIT and KISS profiles and the
+founder story live on a separate `/kiit` page.
 
-### Programme
+### Event facts
 
-- Dates are confirmed: **9 & 10 January 2027**.
-- Day 1: arrival at 09:00, opening performances at 10:00, hackathon rounds
-  11:00–13:00 and 14:30–17:15, EDM Night at 18:00 at Campus 13 Indoor Stadium.
-- Day 2: arrival at 09:00, start at 10:15, Game Dev + guest speaker
-  10:30–14:00, lunch and pass distribution 14:15–16:00, Operations & Management
-  16:00, prize distribution 17:00, Social Night at 18:00 at Campus 6 Auditorium.
-- Day 1 uses Campus 17 Auditorium and nine classrooms; day 2 uses lecture halls
-  C-011, C-012 and C-013.
-- The run of show is provisional; keep the “timings may change” note visible when
-  editing.
+- Dates are confirmed: **9 & 10 January 2027** at KIIT University, Bhubaneswar.
+- Day 1 uses Campus 17 Auditorium and nine classrooms, closing with EDM Night at
+  Campus 13 Indoor Stadium.
+- Day 2 uses lecture halls C-011, C-012 and C-013, closing with Social Night at
+  Campus 6 Auditorium.
+- The site intentionally does not publish a run-of-show or event timings. Do not
+  add a schedule back without an explicit request.
 
 ## Stack
 
@@ -67,7 +64,7 @@ app/
   globals.css       Tailwind theme, textures, animations, utilities
   icon.svg          favicon
 components/
-  site/             page sections (hero, programme, packages, contact, …)
+  site/             page sections (hero, lineup, packages, contact, …)
   ui/               reusable primitives (reveal, spotlight, tilt-card, count-up, …)
 lib/
   site.ts           single source of truth for all copy and data
@@ -81,10 +78,9 @@ contact and link lives there. Edit it instead of hard-coding copy in components.
 
 Key exports: `site`, `navLinks`, `ticker`, `credibility`, `kiit`, `kiss`,
 `founder`, `lab`, `story`, `objectives`, `editions`, `legacyCallout`, `pillars`,
-`eventFacts`, `programmeDays`, `hackathonRounds`, `programmeNote`, `experience`,
-`guest`, `recentEvents`, `labNumbers`, `sponsorProof`, `primaryTiers`,
-`primaryBenefits`, `secondaryTiers`, `secondaryBenefits`, `otherOptions`,
-`contacts`.
+`eventFacts`, `experience`, `recentEvents`, `labNumbers`, `sponsorProof`,
+`primaryTiers`, `primaryBenefits`, `secondaryTiers`, `secondaryBenefits`,
+`otherOptions`, `contacts`.
 
 When adding a section:
 

@@ -7,7 +7,6 @@ import { Lab } from "@/components/site/lab";
 import { Legacy } from "@/components/site/legacy";
 import { NextChapter } from "@/components/site/next-chapter";
 import { Packages } from "@/components/site/packages";
-import { Programme } from "@/components/site/programme";
 import { RecentEvents } from "@/components/site/recent-events";
 import { SiteNav } from "@/components/site/site-nav";
 import { SponsorHero } from "@/components/site/sponsor-hero";
@@ -25,7 +24,6 @@ export default function Home() {
         <Lab />
         <Legacy />
         <NextChapter />
-        <Programme />
         <Experience />
         <RecentEvents />
         <Packages />

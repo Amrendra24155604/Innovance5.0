@@ -1,5 +1,5 @@
-import { ArrowUpRight, Award, Check, Gavel, Mic, Phone } from "lucide-react";
-import { experience, guest, objectives } from "@/lib/site";
+import { Award, Check, Gavel } from "lucide-react";
+import { experience, objectives } from "@/lib/site";
 import { Reveal } from "@/components/ui/reveal";
 
 export function Experience() {
@@ -17,7 +17,7 @@ export function Experience() {
           <Reveal>
             <div className="flex items-center gap-3">
               <span className="font-mono text-[10px] font-bold tracking-[0.24em] text-wec-red">
-                06
+                05
               </span>
               <span className="h-px w-10 bg-wec-red" />
               <span className="font-mono text-[10px] font-bold uppercase tracking-[0.24em] text-navy/55">
@@ -62,13 +62,6 @@ export function Experience() {
                   </p>
                 </div>
 
-                <a
-                  href="#programme"
-                  className="mt-6 inline-flex min-h-11 items-center gap-2 border border-white/25 px-4 font-mono text-[10px] font-bold uppercase tracking-[0.14em] text-cream transition-colors hover:border-wec-yellow hover:text-wec-yellow"
-                >
-                  See prize distribution
-                  <ArrowUpRight size={14} />
-                </a>
               </div>
             </div>
           </Reveal>
@@ -116,40 +109,6 @@ export function Experience() {
                   </p>
                 </div>
               ))}
-            </div>
-          </div>
-        </Reveal>
-
-        <Reveal delay={0.12}>
-          <div className="mt-8 grid gap-5 bg-navy p-6 text-cream sm:grid-cols-[1fr_auto] sm:items-center sm:p-7">
-            <div className="flex items-start gap-4">
-              <span className="grid h-12 w-12 shrink-0 place-items-center bg-wec-red text-white">
-                <Mic size={20} />
-              </span>
-              <div>
-                <p className="font-mono text-[9px] font-bold uppercase tracking-[0.2em] text-wec-yellow">
-                  {guest.note}
-                </p>
-                <p className="mt-1 font-display text-3xl font-black uppercase italic leading-none sm:text-4xl">
-                  {guest.name}
-                </p>
-                <p className="mt-1 font-mono text-[10px] uppercase tracking-[0.14em] text-cream/65">
-                  {guest.role}
-                </p>
-              </div>
-            </div>
-
-            <div className="border-t border-white/15 pt-4 sm:border-l sm:border-t-0 sm:pl-6 sm:pt-0">
-              <p className="font-mono text-[8px] font-bold uppercase tracking-[0.18em] text-cream/45">
-                Management
-              </p>
-              <a
-                href={guest.managerHref}
-                className="mt-1.5 inline-flex min-h-10 items-center gap-2 font-mono text-[11px] font-bold uppercase tracking-[0.06em] text-cream transition-colors hover:text-wec-yellow"
-              >
-                <Phone size={12} className="text-wec-yellow" />
-                {guest.manager} · {guest.managerPhone}
-              </a>
             </div>
           </div>
         </Reveal>

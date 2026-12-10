@@ -25,11 +25,10 @@ export const site = {
 export const navLinks = [
   { href: "/#innovance", label: "Innovance", index: "01" },
   { href: "/#legacy", label: "Legacy", index: "02" },
-  { href: "/#programme", label: "Programme", index: "03" },
-  { href: "/#experience", label: "Prizes", index: "04" },
-  { href: "/#packages", label: "Partners", index: "05" },
-  { href: "/#contact", label: "Contact", index: "06" },
-  { href: "/kiit", label: "KIIT", index: "07" },
+  { href: "/#experience", label: "Prizes", index: "03" },
+  { href: "/#packages", label: "Partners", index: "04" },
+  { href: "/#contact", label: "Contact", index: "05" },
+  { href: "/kiit", label: "KIIT", index: "06" },
 ] as const;
 
 export const ticker = [
@@ -290,7 +289,7 @@ export const pillars: Pillar[] = [
   },
   {
     title: "Social Night",
-    description: "Day two closes with Inder Sahani and one last night.",
+    description: "Day two closes with one last night on campus.",
     icon: "laugh",
     accent: "#f6f1e6",
     venue: "Campus 6 · Auditorium",
@@ -303,177 +302,6 @@ export const eventFacts = [
   { label: "Expected crowd", value: "900+" },
   { label: "Judged by", value: "IoT Lab + tech sponsors" },
 ];
-
-export type ProgrammeBlock = {
-  time: string;
-  title: string;
-  description: string;
-  tag?: string;
-  venue?: string;
-};
-
-export type ProgrammeDay = {
-  day: string;
-  weekday: string;
-  date: string;
-  accent: string;
-  venue: string;
-  summary: string;
-  blocks: ProgrammeBlock[];
-  footer?: string;
-};
-
-export const programmeDays: ProgrammeDay[] = [
-  {
-    day: "Day 01",
-    weekday: "Saturday",
-    date: "9 January 2027",
-    accent: "#f43a2f",
-    venue: "Campus 17 Auditorium · 9 classrooms",
-    summary: "Build first. EDM after.",
-    blocks: [
-      {
-        time: "09:00",
-        title: "Arrival & check-in",
-        description: "Doors open at Campus 17.",
-        tag: "Campus 17",
-      },
-      {
-        time: "10:00",
-        title: "Opening & performances",
-        description: "The fifth edition opens with campus performances.",
-        tag: "Performances 10:15",
-        venue: "Auditorium",
-      },
-      {
-        time: "11:00",
-        title: "Hackathon · Round 01",
-        description: "Teams get the problem statement and start building.",
-        tag: "2 hours",
-        venue: "9 classrooms",
-      },
-      {
-        time: "13:00",
-        title: "Lunch",
-        description: "Food, reset, and a 30-minute buffer before round two.",
-        tag: "60 min",
-      },
-      {
-        time: "14:30",
-        title: "Hackathon · Round 02",
-        description: "The main build sprint. Mentors move between rooms.",
-        tag: "2h 45m",
-        venue: "9 classrooms",
-      },
-      {
-        time: "17:15",
-        title: "Buffer",
-        description: "Reset before the evening programme moves to Campus 13.",
-        tag: "30 min",
-      },
-      {
-        time: "18:00",
-        title: "EDM Night",
-        description: "Day one closes with a DJ set on campus.",
-        tag: "Campus 13",
-        venue: "Indoor Stadium",
-      },
-      {
-        time: "19:30",
-        title: "Wrap-up",
-        description: "Campus winds down. See you on day two.",
-        tag: "to 20:30",
-      },
-    ],
-    footer: "Timings provisional.",
-  },
-  {
-    day: "Day 02",
-    weekday: "Sunday",
-    date: "10 January 2027",
-    accent: "#2f63ff",
-    venue: "Lecture Halls C-011 · C-012 · C-013",
-    summary: "Game dev, careers, prizes, then one last night.",
-    blocks: [
-      {
-        time: "09:00",
-        title: "Arrival & check-in",
-        description: "Doors open at the lecture halls.",
-        tag: "Lecture halls",
-      },
-      {
-        time: "10:15",
-        title: "Opening",
-        description: "Day two begins with a short welcome.",
-        tag: "15 min",
-      },
-      {
-        time: "10:30",
-        title: "Game Dev + Guest Speaker",
-        description:
-          "A hands-on game dev event and a speaker session on building a career in tech.",
-        tag: "to 14:00",
-        venue: "C-011–013",
-      },
-      {
-        time: "14:15",
-        title: "Lunch & pass distribution",
-        description: "Lunch is served while event passes are distributed.",
-        tag: "to 16:00",
-      },
-      {
-        time: "16:00",
-        title: "Operations & Management",
-        description: "A session on running projects, teams and ideas.",
-        tag: "30 min",
-      },
-      {
-        time: "17:00",
-        title: "Prize distribution",
-        description: "Winners, certificates and sponsor internships.",
-        tag: "30 min",
-      },
-      {
-        time: "18:00",
-        title: "Social Night",
-        description: "Inder Sahani closes the fifth edition.",
-        tag: "Campus 6",
-        venue: "Auditorium",
-      },
-      {
-        time: "20:30",
-        title: "Wrap-up",
-        description: "That's a wrap on Innovance 5.0.",
-        tag: "End",
-      },
-    ],
-    footer: "Timings provisional.",
-  },
-];
-
-export const hackathonRounds = [
-  {
-    round: "Round 01",
-    mode: "On-ground",
-    time: "11:00–13:00",
-    note: "Problem drop + first build",
-  },
-  {
-    round: "Break",
-    mode: "Lunch + buffer",
-    time: "13:00–14:30",
-    note: "Reset, eat, recharge",
-  },
-  {
-    round: "Round 02",
-    mode: "On-ground",
-    time: "14:30–17:15",
-    note: "Final build sprint",
-  },
-] as const;
-
-export const programmeNote =
-  "The run of show is provisional. Final timings will be shared with registered teams. Dates are confirmed: 9–10 January 2027.";
 
 export const experience = {
   kicker: "The payoff",
@@ -504,15 +332,6 @@ export const experience = {
     },
   ],
   judging: "Judged by the IoT Lab tech team and tech sponsors.",
-};
-
-export const guest = {
-  name: "Inder Sahani",
-  role: "Stand-up comedian",
-  note: "Invited guest · Social Night, day two",
-  manager: "Nikhil Khatreja",
-  managerPhone: "73032 89527",
-  managerHref: "tel:+917303289527",
 };
 
 export type RecentEvent = {

@@ -78,7 +78,7 @@ contact and link lives there. Edit it instead of hard-coding copy in components.
 
 Key exports: `site`, `navLinks`, `ticker`, `credibility`, `kiit`, `kiss`,
 `founder`, `lab`, `story`, `objectives`, `editions`, `legacyCallout`, `pillars`,
-`eventFacts`, `experience`, `recentEvents`, `labNumbers`, `sponsorProof`,
+`experience`, `recentEvents`, `labNumbers`, `sponsorProof`,
 `primaryTiers`, `primaryBenefits`, `secondaryTiers`, `secondaryBenefits`,
 `otherOptions`, `contacts`.
 

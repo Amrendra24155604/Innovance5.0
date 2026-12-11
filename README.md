@@ -11,7 +11,7 @@ backend integration.
 
 ## Sections
 
-- **Hero** — blue poster hero, ticket card, countdown and key facts
+- **Hero** — blue poster hero and ticket card
 - **Credibility** — event and lab numbers at a glance
 - **The story** — why Innovance exists: the gap, the lab and the stage
 - **IoT Lab** — origins, founders, numbers and 11 technical/non-technical domains
@@ -35,7 +35,7 @@ backend integration.
   internship opportunities.
 
 The site intentionally does not publish a run-of-show or event timings. Lineup
-copy and key facts live in `lib/site.ts` (`pillars`, `eventFacts`).
+copy lives in `lib/site.ts` (`pillars`).
 
 ## Tech stack
 

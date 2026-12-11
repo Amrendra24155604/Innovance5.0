@@ -1,15 +1,9 @@
 "use client";
 
-import { ArrowDown, ArrowUpRight, CalendarDays, MapPin, ScanLine, Ticket } from "lucide-react";
+import { ArrowDown, ArrowUpRight, ScanLine } from "lucide-react";
 import { motion, useReducedMotion } from "motion/react";
-import { eventFacts, pillars, site } from "@/lib/site";
+import { pillars, site } from "@/lib/site";
 import { Marquee } from "@/components/ui/marquee";
-
-const heroFacts = [
-  { label: "Dates", value: "9—10 Jan 2027", icon: CalendarDays },
-  { label: "Venue", value: "KIIT University", icon: MapPin },
-  { label: "Passes", value: "₹259", icon: Ticket },
-];
 
 export function SponsorHero() {
   const reduce = useReducedMotion();
@@ -92,22 +86,6 @@ export function SponsorHero() {
               <ArrowUpRight size={17} strokeWidth={2.6} />
             </button>
           </div>
-
-          <div className="mt-9 flex flex-wrap items-center gap-x-7 gap-y-3">
-            {heroFacts.map((fact) => (
-              <div key={fact.label} className="flex items-center gap-2.5">
-                <fact.icon size={15} className="shrink-0 text-wec-yellow" />
-                <span>
-                  <span className="block font-mono text-[8px] uppercase tracking-[0.2em] text-white/55">
-                    {fact.label}
-                  </span>
-                  <span className="block font-mono text-[11px] font-bold uppercase tracking-[0.1em] text-white">
-                    {fact.value}
-                  </span>
-                </span>
-              </div>
-            ))}
-          </div>
         </motion.div>
 
         <motion.div
@@ -146,21 +124,6 @@ export function SponsorHero() {
               <p className="font-display text-3xl font-black uppercase italic leading-none text-wec-red sm:text-4xl">
                 January 2027
               </p>
-
-              <div className="my-5 border-t-2 border-dashed border-navy/25" />
-
-              <dl className="grid grid-cols-2 gap-x-4 gap-y-3">
-                {eventFacts.map((fact) => (
-                  <div key={fact.label}>
-                    <dt className="font-mono text-[8px] uppercase tracking-[0.18em] text-navy/50">
-                      {fact.label}
-                    </dt>
-                    <dd className="mt-0.5 font-mono text-[11px] font-bold uppercase leading-snug tracking-[0.04em] text-navy">
-                      {fact.value}
-                    </dd>
-                  </div>
-                ))}
-              </dl>
 
               <div className="mt-5 flex items-end justify-between gap-4 border-t border-navy/15 pt-4">
                 <span className="font-mono text-[8px] font-bold uppercase tracking-[0.16em] text-navy/55">

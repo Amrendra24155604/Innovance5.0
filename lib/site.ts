@@ -296,13 +296,6 @@ export const pillars: Pillar[] = [
   },
 ];
 
-export const eventFacts = [
-  { label: "Passes", value: "₹259" },
-  { label: "Winner's prize", value: "₹30,000" },
-  { label: "Expected crowd", value: "900+" },
-  { label: "Judged by", value: "IoT Lab + tech sponsors" },
-];
-
 export const experience = {
   kicker: "The payoff",
   headline: "Leave with proof.",

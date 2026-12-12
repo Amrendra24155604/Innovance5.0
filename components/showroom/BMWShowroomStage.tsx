@@ -228,8 +228,8 @@ function ShowroomRig() {
       {/* Cool morning sky dome above + rich natural turf bounce below */}
       <hemisphereLight args={["#91b6df", "#2d4c24", 0.74]} />
 
-      {/* Cinema split-tone Lightformers: crisp overhead, warm sun side, cool sky fill */}
-      <Environment resolution={256}>
+      {/* Cinema split-tone Lightformers: lower cubemap res on mobile for faster init */}
+      <Environment resolution={isMobileViewport ? 128 : 256}>
         <Lightformer
           form="rect"
           intensity={1.65}
@@ -263,7 +263,7 @@ function ShowroomRig() {
         intensity={2.35}
         color="#ffeccf"
         castShadow
-        shadow-mapSize={[1024, 1024]}
+        shadow-mapSize={isMobileViewport ? [512, 512] : [1024, 1024]}
         shadow-camera-near={2}
         shadow-camera-far={55}
         shadow-camera-left={-18}
@@ -331,7 +331,7 @@ export function BMWShowroomStage() {
       <BMWErrorBoundary>
         <Canvas
           shadows="percentage"
-          dpr={isMobile ? [1, 1.25] : [1, 1.35]}
+          dpr={isMobile ? [1, 1] : [1, 1.35]}
           camera={{ position: [-3.4, 0.92, -5.2], fov: 38, near: 0.1, far: 185 }}
           gl={{
             antialias: true,

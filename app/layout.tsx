@@ -76,6 +76,14 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       data-theme="dark"
       className={`dark ${barlow.variable} ${montserrat.variable} ${jetbrains.variable} h-full antialiased`}
     >
+      <head>
+        <link
+          rel="preload"
+          href="/models/scene.glb"
+          as="fetch"
+          crossOrigin="anonymous"
+        />
+      </head>
       <body className="min-h-full flex flex-col bg-carbon text-foreground">
         <a
           href="#main"

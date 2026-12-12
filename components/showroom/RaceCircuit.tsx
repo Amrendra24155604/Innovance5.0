@@ -92,7 +92,7 @@ function createAsphaltPBR() {
 
   cCtx.fillStyle = "#0e1013";
   cCtx.fillRect(0, 0, size, size);
-  rCtx.fillStyle = "#e4e4e4";
+  rCtx.fillStyle = "#f2f2f2";
   rCtx.fillRect(0, 0, size, size);
   hCtx.fillStyle = "#808080";
   hCtx.fillRect(0, 0, size, size);
@@ -110,7 +110,7 @@ function createAsphaltPBR() {
     cCtx.arc(x, y, r, 0, Math.PI * 2);
     cCtx.fill();
 
-    const rv = Math.floor(205 + rand() * 44);
+    const rv = Math.floor(228 + rand() * 26);
     rCtx.fillStyle = `rgba(${rv}, ${rv}, ${rv}, 0.22)`;
     rCtx.beginPath();
     rCtx.arc(x, y, r, 0, Math.PI * 2);
@@ -137,19 +137,19 @@ function createAsphaltPBR() {
     hCtx.fillStyle = `rgba(${hv}, ${hv}, ${hv}, 0.65)`;
     hCtx.fillRect(x, y, s, s);
 
-    const rv = bright ? 242 : 178;
+    const rv = bright ? 250 : 220;
     rCtx.fillStyle = `rgba(${rv}, ${rv}, ${rv}, 0.35)`;
     rCtx.fillRect(x, y, s, s);
   }
 
-  // Polished satin rubbered racing-line streaks (lower roughness catches real key light!)
+  // Matte rubbered racing-line streaks (no glossy specular white glare)
   for (let i = 0; i < 22; i++) {
     const x = size * (0.24 + rand() * 0.52);
     const w = 5 + rand() * 14;
     cCtx.fillStyle = "rgba(4, 5, 6, 0.24)";
     cCtx.fillRect(x, 0, w, size);
 
-    rCtx.fillStyle = "rgba(138, 138, 138, 0.28)";
+    rCtx.fillStyle = "rgba(232, 232, 232, 0.28)";
     rCtx.fillRect(x, 0, w, size);
   }
 
@@ -874,6 +874,8 @@ export const CIRCUIT_LENGTH = CIRCUIT_CENTERLINE.getLength();
  * braking distance boards, a minimalist steel-and-glass marshal canopy, and floodlight towers.
  */
 export function RaceCircuit() {
+  const asphaltNormalScale = useMemo(() => new THREE.Vector2(0.65, 0.65), []);
+
   const textures = useMemo(() => {
     return {
       asphalt: createAsphaltPBR(),
@@ -1016,31 +1018,34 @@ export function RaceCircuit() {
 
       {/* Concrete drainage channels */}
       <mesh geometry={sceneData.drainLeft} receiveShadow>
-        <meshStandardMaterial color="#272a2f" roughness={0.9} metalness={0.1} />
+        <meshStandardMaterial color="#272a2f" roughness={0.96} metalness={0.0} envMapIntensity={0.08} />
       </mesh>
       <mesh geometry={sceneData.drainRight} receiveShadow>
-        <meshStandardMaterial color="#272a2f" roughness={0.9} metalness={0.1} />
+        <meshStandardMaterial color="#272a2f" roughness={0.96} metalness={0.0} envMapIntensity={0.08} />
       </mesh>
 
-      {/* PBR dark charcoal asphalt with normal & roughness relief */}
+      {/* Matte PBR dark charcoal asphalt — eliminates glossy white reflections */}
       <mesh geometry={sceneData.asphalt} receiveShadow>
         <meshStandardMaterial
           map={textures.asphalt.map}
           roughnessMap={textures.asphalt.roughnessMap}
           normalMap={textures.asphalt.normalMap}
-          normalScale={new THREE.Vector2(0.65, 0.65)}
-          roughness={0.95}
-          metalness={0.015}
+          normalScale={asphaltNormalScale}
+          roughness={1.0}
+          metalness={0.0}
+          envMapIntensity={0.08}
         />
       </mesh>
 
-      {/* Subtle rubbered-in racing-line wear */}
+      {/* Subtle matte rubbered-in racing-line wear */}
       <mesh geometry={sceneData.tyreLeft}>
         <meshStandardMaterial
           color="#0a0b0d"
           transparent
-          opacity={0.26}
-          roughness={0.62}
+          opacity={0.28}
+          roughness={0.98}
+          metalness={0.0}
+          envMapIntensity={0.05}
           depthWrite={false}
         />
       </mesh>
@@ -1048,18 +1053,20 @@ export function RaceCircuit() {
         <meshStandardMaterial
           color="#0a0b0d"
           transparent
-          opacity={0.26}
-          roughness={0.62}
+          opacity={0.28}
+          roughness={0.98}
+          metalness={0.0}
+          envMapIntensity={0.05}
           depthWrite={false}
         />
       </mesh>
 
       {/* Clean matte-white track boundary lines */}
       <mesh geometry={sceneData.lineLeft}>
-        <meshStandardMaterial color="#e9ebee" roughness={0.84} metalness={0.0} />
+        <meshStandardMaterial color="#e5e7ea" roughness={0.94} metalness={0.0} envMapIntensity={0.14} />
       </mesh>
       <mesh geometry={sceneData.lineRight}>
-        <meshStandardMaterial color="#e9ebee" roughness={0.84} metalness={0.0} />
+        <meshStandardMaterial color="#e5e7ea" roughness={0.94} metalness={0.0} envMapIntensity={0.14} />
       </mesh>
 
       {/* Timing / start reference bar */}

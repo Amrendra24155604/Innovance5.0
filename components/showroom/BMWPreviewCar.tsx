@@ -1,6 +1,7 @@
 "use client";
 
 import { useLayoutEffect, useRef } from "react";
+import { useGLTF } from "@react-three/drei";
 import * as THREE from "three";
 import { BMWCar } from "@/components/motorsport/3d/3d-car-gltfjsx/generated/Car";
 import { CarWheels } from "@/components/motorsport/3d/3d-car-gltfjsx/components/CarWheels";
@@ -56,3 +57,6 @@ export function BMWPreviewCar() {
     </group>
   );
 }
+
+// Start fetching and caching the single shared BMW GLB immediately on module load
+useGLTF.preload("/models/scene.glb");

@@ -1,13 +1,8 @@
 "use client";
 
-import dynamic from "next/dynamic";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { ArrowDown } from "lucide-react";
 import { useOptionalStoryScroll } from "@/components/story/LenisProvider";
-
-const OpeningDriftScene = dynamic(() => import("./OpeningDriftScene"), {
-  ssr: false,
-});
 
 interface EditorialStage {
   id: string;
@@ -90,11 +85,6 @@ function smoothstep(edge0: number, edge1: number, x: number): number {
   return t * t * (3 - 2 * t);
 }
 
-function easeInOutCubic(t: number): number {
-  const x = Math.max(0, Math.min(1, t));
-  return x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
-}
-
 export function OpeningDriftHero() {
   const runwayRef = useRef<HTMLElement>(null);
   const runwayBoundsRef = useRef({ top: 0, travel: 1, height: 1 });
@@ -103,10 +93,10 @@ export function OpeningDriftHero() {
   const storyScroll = useOptionalStoryScroll();
   const subscribeScroll = storyScroll?.subscribeScroll;
   const scrollToY = storyScroll?.scrollToY;
+  const sceneReady = storyScroll?.introSceneReady ?? false;
 
   const chromeRef = useRef<HTMLDivElement>(null);
-  const topBarRef = useRef<HTMLDivElement>(null);
-  const skipBtnRef = useRef<HTMLButtonElement>(null);
+  const scrimGroupRef = useRef<HTMLDivElement>(null);
   const railRef = useRef<HTMLDivElement>(null);
   const veilRef = useRef<HTMLDivElement>(null);
   const overallTrackFillRef = useRef<HTMLSpanElement>(null);
@@ -114,21 +104,10 @@ export function OpeningDriftHero() {
   const segmentFillRefs = useRef<(HTMLSpanElement | null)[]>([]);
 
   const [activeStage, setActiveStage] = useState(0);
-  const [inViewport, setInViewport] = useState(true);
   const [reducedMotion, setReducedMotion] = useState(false);
-  const [sceneReady, setSceneReady] = useState(false);
-  const [sceneFallback, setSceneFallback] = useState(false);
   const [uiInteractive, setUiInteractive] = useState(true);
 
   const uiInteractiveRef = useRef(true);
-
-  const handleSceneReady = useCallback(() => {
-    setSceneReady(true);
-  }, []);
-
-  const handleSceneFallback = useCallback(() => {
-    setSceneFallback(true);
-  }, []);
 
   const measureRunway = useCallback(() => {
     const runway = runwayRef.current;
@@ -153,67 +132,60 @@ export function OpeningDriftHero() {
       const p = Math.max(0, Math.min(1, (scrollY - top) / travel));
       progressRef.current = p;
 
-    const nextStage = p < 0.16 ? 0 : p < 0.43 ? 1 : p < 0.69 ? 2 : 3;
-    if (nextStage !== lastStageRef.current) {
-      lastStageRef.current = nextStage;
-      setActiveStage(nextStage);
-    }
-
-    // 82-88%: fade out editorial UI, stage rail, CTA, and Skip Intro
-    const fadeOpacity = 1 - smoothstep(0.82, 0.88, p);
-    const shouldInteract = p < 0.855;
-    if (shouldInteract !== uiInteractiveRef.current) {
-      uiInteractiveRef.current = shouldInteract;
-      if (
-        !shouldInteract &&
-        document.activeElement instanceof HTMLElement &&
-        runway.contains(document.activeElement)
-      ) {
-        document.activeElement.blur();
+      const nextStage = p < 0.16 ? 0 : p < 0.43 ? 1 : p < 0.69 ? 2 : 3;
+      if (nextStage !== lastStageRef.current) {
+        lastStageRef.current = nextStage;
+        setActiveStage(nextStage);
       }
-      setUiInteractive(shouldInteract);
-    }
 
-    if (chromeRef.current) {
-      chromeRef.current.style.opacity = String(fadeOpacity);
-    }
-    if (topBarRef.current) {
-      topBarRef.current.style.opacity = String(fadeOpacity);
-    }
-    if (skipBtnRef.current) {
-      skipBtnRef.current.style.opacity = String(fadeOpacity);
-    }
-    if (railRef.current) {
-      railRef.current.style.opacity = String(fadeOpacity);
-    }
+      // 82-88%: fade out editorial UI, stage rail, CTA, and Skip Intro
+      const fadeOpacity = 1 - smoothstep(0.82, 0.88, p);
+      const shouldInteract = p < 0.855;
+      if (shouldInteract !== uiInteractiveRef.current) {
+        uiInteractiveRef.current = shouldInteract;
+        if (
+          !shouldInteract &&
+          document.activeElement instanceof HTMLElement &&
+          runway.contains(document.activeElement)
+        ) {
+          document.activeElement.blur();
+        }
+        setUiInteractive(shouldInteract);
+      }
 
-    // 95-100%: color-matched transition veil only AFTER the 3D ultra-zoom fills screen with the BMW panel
-    const veilRaw = Math.max(0, Math.min(1, (p - 0.95) / 0.05));
-    const veilEased = easeInOutCubic(veilRaw);
-    if (veilRef.current) {
-      veilRef.current.style.opacity = String(veilEased);
-      veilRef.current.style.transform = reducedMotion
-        ? "none"
-        : `scale(${1.02 - veilEased * 0.02})`;
-    }
+      if (chromeRef.current) {
+        chromeRef.current.style.opacity = String(fadeOpacity);
+      }
+      if (scrimGroupRef.current) {
+        scrimGroupRef.current.style.opacity = String(fadeOpacity);
+      }
+      if (railRef.current) {
+        railRef.current.style.opacity = String(fadeOpacity);
+      }
 
-    // Progress rail track fill + animated cursor dot (0 -> 86% normalized)
-    const railProgress = Math.max(0, Math.min(1, p / 0.86));
-    if (overallTrackFillRef.current) {
-      overallTrackFillRef.current.style.transform = `scaleX(${railProgress})`;
-    }
-    if (cursorDotRef.current) {
-      cursorDotRef.current.style.left = `${railProgress * 100}%`;
-    }
+      // Keep the BMW, track, and environment visually continuous (no opaque black intermediate frame).
+      if (veilRef.current) {
+        veilRef.current.style.opacity = "0";
+        veilRef.current.style.transform = "none";
+      }
 
-    for (let i = 0; i < SEGMENT_RANGES.length; i++) {
-      const bar = segmentFillRefs.current[i];
-      if (!bar) continue;
-      const [start, end] = SEGMENT_RANGES[i];
-      const segFill = Math.max(0, Math.min(1, (p - start) / (end - start)));
-      bar.style.transform = `scaleX(${segFill})`;
-    }
-  }, [reducedMotion]);
+      // Progress rail track fill + animated cursor dot (0 -> 86% normalized)
+      const railProgress = Math.max(0, Math.min(1, p / 0.86));
+      if (overallTrackFillRef.current) {
+        overallTrackFillRef.current.style.transform = `scaleX(${railProgress})`;
+      }
+      if (cursorDotRef.current) {
+        cursorDotRef.current.style.left = `${railProgress * 100}%`;
+      }
+
+      for (let i = 0; i < SEGMENT_RANGES.length; i++) {
+        const bar = segmentFillRefs.current[i];
+        if (!bar) continue;
+        const [start, end] = SEGMENT_RANGES[i];
+        const segFill = Math.max(0, Math.min(1, (p - start) / (end - start)));
+        bar.style.transform = `scaleX(${segFill})`;
+      }
+    }, []);
 
   useEffect(() => {
     const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -222,20 +194,6 @@ export function OpeningDriftHero() {
     mq.addEventListener("change", updateMotion);
 
     const runway = runwayRef.current;
-
-    let observer: IntersectionObserver | null = null;
-    if (runway) {
-      observer = new IntersectionObserver(
-        (entries) => {
-          const entry = entries[0];
-          if (entry) {
-            setInViewport(entry.isIntersecting);
-          }
-        },
-        { threshold: 0, rootMargin: "160px 0px" }
-      );
-      observer.observe(runway);
-    }
 
     measureRunway();
     syncFromScroll();
@@ -262,7 +220,6 @@ export function OpeningDriftHero() {
 
     return () => {
       mq.removeEventListener("change", updateMotion);
-      observer?.disconnect();
       resizeObserver?.disconnect();
       unsubscribeLenis?.();
       window.removeEventListener("scroll", nativeFallback);
@@ -310,9 +267,10 @@ export function OpeningDriftHero() {
 
   return (
     <section
+      id="opening-runway"
       ref={runwayRef}
       aria-label="Innovance 5.0 cinematic opening showcase"
-      className="relative z-[55] h-[280vh] w-full bg-[#070C20] md:h-[380vh]"
+      className="relative z-[55] h-[280vh] w-full md:h-[380vh]"
     >
       {/* Scoped animations & chamfer styles isolated to OpeningDriftHero */}
       <style>{`
@@ -386,90 +344,50 @@ export function OpeningDriftHero() {
         }
       `}</style>
 
-      <div className="sticky top-0 h-[100dvh] w-full overflow-hidden bg-[#070C20]">
-        {/* Lightweight immediate CSS motorsport atmosphere / WebGL fallback layer */}
+      <div className="sticky top-0 h-[100dvh] w-full overflow-hidden">
+        {/* Lightweight immediate CSS motorsport atmosphere while the single persistent BMW loads */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 z-0"
+          className={`pointer-events-none absolute inset-0 z-0 transition-opacity duration-700 ${sceneReady ? "opacity-0" : "opacity-100"
+            }`}
           style={{
             background:
               "radial-gradient(ellipse 75% 60% at 68% 42%, rgba(30,70,230,0.34) 0%, rgba(10,21,80,0.65) 48%, #070C20 100%)",
           }}
         />
 
-        {/* Isolated Three.js Canvas fading in once BMW & first rendered frame are ready */}
-        {!sceneFallback && (
+        {/* Feathered editorial scrims behind active text column — fade cleanly with UI */}
+        <div
+          ref={scrimGroupRef}
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 z-10 will-change-[opacity]"
+        >
           <div
             aria-hidden="true"
-            className={`pointer-events-none absolute inset-0 z-0 transition-opacity duration-700 ${
-              sceneReady ? "opacity-100" : "opacity-0"
-            }`}
-          >
-            <OpeningDriftScene
-              progressRef={progressRef}
-              active={inViewport}
-              reducedMotion={reducedMotion}
-              onReady={handleSceneReady}
-              onFallback={handleSceneFallback}
-            />
-          </div>
-        )}
-
-        {/* Feathered editorial scrim behind active text column for high contrast */}
-        <div
-          aria-hidden="true"
-          className={`pointer-events-none absolute inset-0 z-10 hidden transition-opacity duration-500 md:block ${
-            isRight ? "opacity-0" : "opacity-100"
-          }`}
-          style={{
-            background:
-              "linear-gradient(90deg, rgba(7,12,32,0.88) 0%, rgba(7,12,32,0.68) 33%, rgba(7,12,32,0.24) 53%, rgba(7,12,32,0) 72%), radial-gradient(ellipse 56% 62% at 22% 54%, rgba(7,12,32,0.62) 0%, rgba(7,12,32,0) 74%)",
-          }}
-        />
-        <div
-          aria-hidden="true"
-          className={`pointer-events-none absolute inset-0 z-10 hidden transition-opacity duration-500 md:block ${
-            isRight ? "opacity-100" : "opacity-0"
-          }`}
-          style={{
-            background:
-              "linear-gradient(270deg, rgba(7,12,32,0.88) 0%, rgba(7,12,32,0.68) 33%, rgba(7,12,32,0.24) 53%, rgba(7,12,32,0) 72%), radial-gradient(ellipse 56% 62% at 78% 54%, rgba(7,12,32,0.62) 0%, rgba(7,12,32,0) 74%)",
-          }}
-        />
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 z-10 md:hidden"
-          style={{
-            background:
-              "linear-gradient(0deg, rgba(7,12,32,0.96) 0%, rgba(7,12,32,0.88) 40%, rgba(7,12,32,0.44) 54%, rgba(7,12,32,0) 66%)",
-          }}
-        />
-
-        {/* Immediate, understated top-right SKIP INTRO control */}
-        <div
-          ref={topBarRef}
-          className="pointer-events-none absolute inset-x-0 top-0 z-30 mx-auto flex max-w-7xl items-center justify-between px-4 pt-[max(0.75rem,env(safe-area-inset-top))] sm:px-6 lg:px-10"
-        >
-          <div className="flex items-center gap-2">
-            <span className="h-2 w-2 bg-[#E2231A]" />
-            <span className="font-mono text-[10px] font-bold uppercase tracking-[0.22em] text-[#EAF2FF]/85 sm:text-[11px]">
-              IOT LAB • KIIT
-            </span>
-          </div>
-
-          <button
-            ref={skipBtnRef}
-            type="button"
-            onClick={skipToLanding}
-            tabIndex={uiInteractive ? 0 : -1}
-            aria-hidden={!uiInteractive}
-            className={`odh-chamfer inline-flex min-h-[40px] items-center gap-2 border border-white/20 bg-[#070C20]/78 px-3.5 py-2 font-mono text-[10px] font-bold uppercase tracking-[0.18em] text-[#EAF2FF] backdrop-blur-sm transition-colors hover:border-[#0096FF] hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0096FF] sm:text-[11px] ${
-              uiInteractive ? "pointer-events-auto" : "pointer-events-none"
-            }`}
-          >
-            <span>SKIP INTRO</span>
-            <ArrowDown className="h-3.5 w-3.5 text-[#FFCD00]" aria-hidden="true" />
-          </button>
+            className={`pointer-events-none absolute inset-0 hidden transition-opacity duration-500 md:block ${isRight ? "opacity-0" : "opacity-100"
+              }`}
+            style={{
+              background:
+                "linear-gradient(90deg, rgba(7,12,32,0.88) 0%, rgba(7,12,32,0.68) 33%, rgba(7,12,32,0.24) 53%, rgba(7,12,32,0) 72%), radial-gradient(ellipse 56% 62% at 22% 54%, rgba(7,12,32,0.62) 0%, rgba(7,12,32,0) 74%)",
+            }}
+          />
+          <div
+            aria-hidden="true"
+            className={`pointer-events-none absolute inset-0 hidden transition-opacity duration-500 md:block ${isRight ? "opacity-100" : "opacity-0"
+              }`}
+            style={{
+              background:
+                "linear-gradient(270deg, rgba(7,12,32,0.88) 0%, rgba(7,12,32,0.68) 33%, rgba(7,12,32,0.24) 53%, rgba(7,12,32,0) 72%), radial-gradient(ellipse 56% 62% at 78% 54%, rgba(7,12,32,0.62) 0%, rgba(7,12,32,0) 74%)",
+            }}
+          />
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 md:hidden"
+            style={{
+              background:
+                "linear-gradient(0deg, rgba(7,12,32,0.96) 0%, rgba(7,12,32,0.88) 40%, rgba(7,12,32,0.44) 54%, rgba(7,12,32,0) 66%)",
+            }}
+          />
         </div>
 
         {/* Main Editorial Stage Layer */}
@@ -482,16 +400,14 @@ export function OpeningDriftHero() {
           <div
             key={stage.id}
             style={{ "--odh-slide-x": slideX } as React.CSSProperties}
-            className={`relative w-full max-w-xl md:w-[48%] lg:w-[46%] ${
-              isRight ? "md:ml-auto" : "md:mr-auto"
-            }`}
+            className={`relative w-full max-w-xl md:w-[48%] lg:w-[46%] ${isRight ? "md:ml-auto" : "md:mr-auto"
+              }`}
           >
             {/* Selective Translucent Number 5 Watermark */}
             <span
               aria-hidden="true"
-              className={`pointer-events-none absolute -top-10 -z-10 select-none font-display text-[clamp(7rem,18vw,13rem)] font-black italic leading-none text-white/[0.045] md:-top-16 ${
-                isRight ? "right-0" : "-left-3"
-              }`}
+              className={`pointer-events-none absolute -top-10 -z-10 select-none font-display text-[clamp(7rem,18vw,13rem)] font-black italic leading-none text-white/[0.045] md:-top-16 ${isRight ? "right-0" : "-left-3"
+                }`}
             >
               5
             </span>
@@ -519,9 +435,8 @@ export function OpeningDriftHero() {
               </span>
               <span className="odh-mask-line">
                 <span
-                  className={`odh-mask-word ${
-                    stage.highlightSecondLine ? "text-[#E2231A]" : "text-white"
-                  }`}
+                  className={`odh-mask-word ${stage.highlightSecondLine ? "text-[#E2231A]" : "text-white"
+                    }`}
                   style={{ animationDelay: "120ms" }}
                 >
                   {stage.headlineLines[1]}
@@ -565,9 +480,8 @@ export function OpeningDriftHero() {
                   type="button"
                   onClick={skipToLanding}
                   tabIndex={uiInteractive ? 0 : -1}
-                  className={`odh-chamfer odh-shimmer-btn group inline-flex min-h-[44px] items-center gap-3 bg-[#E2231A] px-5 py-2.5 font-display text-sm font-extrabold uppercase italic tracking-[0.14em] text-white transition-colors duration-200 hover:bg-[#1E46E6] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FFCD00] sm:px-6 sm:py-3 sm:text-base ${
-                    uiInteractive ? "pointer-events-auto" : "pointer-events-none"
-                  }`}
+                  className={`odh-chamfer odh-shimmer-btn group inline-flex min-h-[44px] items-center gap-3 bg-[#E2231A] px-5 py-2.5 font-display text-sm font-extrabold uppercase italic tracking-[0.14em] text-white transition-colors duration-200 hover:bg-[#1E46E6] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FFCD00] sm:px-6 sm:py-3 sm:text-base ${uiInteractive ? "pointer-events-auto" : "pointer-events-none"
+                    }`}
                 >
                   <span>{stage.ctaLabel}</span>
                   <ArrowDown
@@ -585,9 +499,8 @@ export function OpeningDriftHero() {
           ref={railRef}
           inert={!uiInteractive}
           aria-hidden={!uiInteractive}
-          className={`absolute inset-x-0 bottom-0 z-30 border-t border-white/10 bg-[#070C20]/84 backdrop-blur-sm pb-[max(0.35rem,env(safe-area-inset-bottom))] ${
-            uiInteractive ? "pointer-events-auto" : "pointer-events-none"
-          }`}
+          className={`absolute inset-x-0 bottom-0 z-30 border-t border-white/10 bg-[#070C20]/84 backdrop-blur-sm pb-[max(0.35rem,env(safe-area-inset-bottom))] ${uiInteractive ? "pointer-events-auto" : "pointer-events-none"
+            }`}
         >
           <div className="mx-auto max-w-7xl px-3 pt-1.5 sm:px-6 lg:px-10">
             {/* Master Progress Track with Animated Cursor */}
@@ -617,18 +530,16 @@ export function OpeningDriftHero() {
                     onClick={() => scrollToStage(item.targetProgress)}
                     tabIndex={uiInteractive ? 0 : -1}
                     aria-current={isActive ? "step" : undefined}
-                    className={`group flex min-h-[40px] flex-col justify-center rounded-xs px-1.5 py-1 text-left transition-colors focus-visible:outline-2 focus-visible:outline-[#0096FF] sm:min-h-[44px] sm:px-2 ${
-                      isActive
-                        ? "text-white"
-                        : "text-[#EAF2FF]/70 hover:text-white"
-                    }`}
+                    className={`group flex min-h-[40px] flex-col justify-center rounded-xs px-1.5 py-1 text-left transition-colors focus-visible:outline-2 focus-visible:outline-[#0096FF] sm:min-h-[44px] sm:px-2 ${isActive
+                      ? "text-white"
+                      : "text-[#EAF2FF]/70 hover:text-white"
+                      }`}
                   >
                     <span
-                      className={`truncate font-mono text-[9px] font-bold uppercase tracking-[0.1em] tabular-nums sm:text-[11px] sm:tracking-[0.16em] ${
-                        isActive
-                          ? "text-[#FFCD00]"
-                          : "text-[#EAF2FF]/75 group-hover:text-white"
-                      }`}
+                      className={`truncate font-mono text-[9px] font-bold uppercase tracking-[0.1em] tabular-nums sm:text-[11px] sm:tracking-[0.16em] ${isActive
+                        ? "text-[#FFCD00]"
+                        : "text-[#EAF2FF]/75 group-hover:text-white"
+                        }`}
                     >
                       {item.navLabel}
                     </span>

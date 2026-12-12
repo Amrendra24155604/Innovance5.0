@@ -1,13 +1,11 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import Link from "next/link";
-import { motion } from "motion/react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { ArrowUpRight } from "lucide-react";
 import { site } from "@/lib/site";
 import { useStoryScroll } from "@/components/story/LenisProvider";
+import { PersistentIntroBar } from "./PersistentIntroBar";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -22,7 +20,7 @@ const SECTIONS = [
 ] as const;
 
 export function ShowroomChrome() {
-  const { activeSection, scrollToSection } = useStoryScroll();
+  const { activeSection, scrollToSection, scrollToY } = useStoryScroll();
   const progressBarRef = useRef<HTMLDivElement>(null);
   const preloaderRef = useRef<HTMLDivElement>(null);
   const preloaderBarRef = useRef<HTMLDivElement>(null);
@@ -103,53 +101,8 @@ export function ShowroomChrome() {
         />
       </div>
 
-      {/* Minimal Motorsport Navigation */}
-      <header className="fixed inset-x-0 top-0 z-40 border-b border-white/12 bg-[rgba(7,12,32,0.88)] backdrop-blur-[12px]">
-        <div className="mx-auto flex h-14 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
-          <button
-            type="button"
-            onClick={() => scrollToSection("opening")}
-            className="flex items-center gap-2 text-left focus:outline-none sm:gap-2.5"
-          >
-            <span className="inline-block h-2.5 w-2.5 bg-red" />
-            <span className="font-display text-lg font-black uppercase italic tracking-wide text-white sm:text-xl">
-              {site.name} <span className="text-yellow">{site.edition}</span>
-            </span>
-          </button>
-
-          <div className="flex items-center gap-2.5 sm:gap-6">
-            <span className="hidden items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.2em] text-ice md:inline-flex">
-              <span className="text-yellow">
-                {String(activeSection).padStart(2, "0")}
-              </span>
-              <span className="text-sky">/ 07</span>
-            </span>
-
-            <Link
-              href="/kiit"
-              className="px-1.5 py-2 font-sans text-xs font-semibold uppercase tracking-[0.14em] text-ice transition-colors hover:text-yellow sm:p-0"
-            >
-              KIIT
-            </Link>
-            <Link
-              href="/bmw-preview"
-              className="hidden font-sans text-xs font-semibold uppercase tracking-[0.14em] text-ice transition-colors hover:text-electric sm:inline"
-            >
-              3D Preview
-            </Link>
-
-            <motion.button
-              type="button"
-              whileHover={{ scale: 1.02 }}
-              whileTap={{ scale: 0.98 }}
-              onClick={() => scrollToSection("contact")}
-              className="clip-corner-sm inline-flex items-center gap-1.5 bg-red px-3.5 py-1.5 font-display text-xs font-extrabold uppercase italic tracking-[0.14em] text-white transition-colors hover:bg-electric"
-            >
-              Partner <ArrowUpRight className="h-3.5 w-3.5" />
-            </motion.button>
-          </div>
-        </div>
-      </header>
+      {/* Persistent intro branding & SKIP INTRO -> REGISTER button */}
+      <PersistentIntroBar />
 
       {/* Desktop Section Rail */}
       <nav
@@ -162,7 +115,11 @@ export function ShowroomChrome() {
             <button
               key={sec.id}
               type="button"
-              onClick={() => scrollToSection(sec.id)}
+              onClick={() =>
+                sec.id === "opening"
+                  ? scrollToY(0, { duration: 1.25 })
+                  : scrollToSection(sec.id)
+              }
               className="group flex items-center gap-2.5 focus:outline-none"
             >
               <span

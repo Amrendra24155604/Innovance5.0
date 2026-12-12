@@ -1,12 +1,8 @@
 "use client";
 
-import { useEffect, useRef } from "react";
 import Link from "next/link";
 import { motion } from "motion/react";
-import { gsap } from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
 import {
-  ArrowDown,
   ArrowUpRight,
   Award,
   Cpu,
@@ -31,7 +27,6 @@ import {
   sponsorProof,
   story,
 } from "@/lib/site";
-import { useStoryScroll } from "@/components/story/LenisProvider";
 import { SplitHeadline } from "@/components/story/StoryText";
 import { CountUp } from "@/components/ui/count-up";
 import { StickyCardStack } from "./StickyCardStack";
@@ -43,6 +38,7 @@ import {
 } from "./MissingWebsite2Cards";
 import { FoundingFacultyAndNonTech } from "./FoundingFacultyAndNonTech";
 import { TrackRecordSection } from "./TrackRecordSection";
+import { IntroTransitionRunway } from "./IntroTransitionRunway";
 
 function ChapterRule({
   num,
@@ -79,167 +75,16 @@ function ChapterRule({
 }
 
 export function ShowroomSections() {
-  const { scrollToSection } = useStoryScroll();
-  const heroRef = useRef<HTMLElement>(null);
-
-  useEffect(() => {
-    const el = heroRef.current;
-    if (!el) return;
-
-    const reduceMotion = window.matchMedia(
-      "(prefers-reduced-motion: reduce)"
-    ).matches;
-    if (reduceMotion) return;
-
-    gsap.registerPlugin(ScrollTrigger);
-
-    const ctx = gsap.context(() => {
-      const ids = el.querySelectorAll("[data-hero-id]");
-      const title = el.querySelector("[data-hero-title]");
-      const bodies = el.querySelectorAll("[data-hero-body]");
-      const stage = el.querySelector("[data-hero-stage]");
-
-      if (ids.length) {
-        gsap.fromTo(
-          ids,
-          { y: 12, autoAlpha: 0 },
-          {
-            y: 0,
-            autoAlpha: 1,
-            duration: 0.65,
-            stagger: 0.08,
-            ease: "power3.out",
-            clearProps: "transform",
-          }
-        );
-      }
-
-      if (title) {
-        gsap.fromTo(
-          title,
-          { y: 24, autoAlpha: 0 },
-          {
-            y: 0,
-            autoAlpha: 1,
-            duration: 0.85,
-            delay: 0.12,
-            ease: "power4.out",
-            clearProps: "transform",
-          }
-        );
-      }
-
-      if (bodies.length) {
-        gsap.fromTo(
-          bodies,
-          { y: 16, autoAlpha: 0 },
-          {
-            y: 0,
-            autoAlpha: 1,
-            duration: 0.75,
-            delay: 0.28,
-            stagger: 0.08,
-            ease: "power3.out",
-            clearProps: "transform",
-          }
-        );
-      }
-
-      if (stage) {
-        gsap.to(stage, {
-          y: -28,
-          autoAlpha: 0.12,
-          ease: "none",
-          scrollTrigger: {
-            trigger: el,
-            start: "25% top",
-            end: "75% top",
-            scrub: true,
-            invalidateOnRefresh: true,
-          },
-        });
-      }
-    }, el);
-
-    return () => ctx.revert();
-  }, []);
-
   return (
     <>
-      {/* SECTION 01 — HERO OPENING (Editorial Typography LEFT · Approaching BMW RIGHT) */}
-      ```tsx
-      <section
-        ref={heroRef}
-        id="opening"
-        data-story-chapter="1"
-        className="relative flex min-h-[100svh] flex-col justify-between px-4 pb-8 pt-20 sm:px-6 sm:pb-12 sm:pt-24 lg:px-10"
-      >
-        <div
-          data-hero-id
-          className="mx-auto flex w-full max-w-7xl items-center justify-between gap-4"
-        >
-          <span className="inline-flex items-center gap-2 rounded-sm border border-red bg-red px-2.5 py-1.5 font-mono text-[10px] font-bold uppercase tracking-[0.14em] text-white sm:gap-2.5 sm:px-3.5 sm:text-[11px] sm:tracking-[0.2em]">
-            <span className="h-2 w-2 shrink-0 bg-white" />
-            {site.org} · {site.brochure}
-          </span>
-
-          <span className="hidden rounded-sm border border-electric/60 bg-night/90 px-3 py-1.5 font-mono text-[10px] font-semibold uppercase tracking-[0.2em] text-sky sm:inline">
-            {site.dateShort}
-          </span>
-        </div>
-
-        <div className="mx-auto w-full max-w-7xl pt-10 sm:pt-12 lg:pt-14">
-          <div data-hero-stage className="max-w-xl lg:w-[48%] lg:max-w-none">
-            <div data-hero-id className="flex items-center gap-3">
-              <span className="h-[2px] w-9 shrink-0 bg-red" />
-              <p className="font-mono text-[11px] font-bold uppercase tracking-[0.24em] text-yellow sm:text-xs sm:tracking-[0.3em]">
-                01 — {site.kicker}
-              </p>
-            </div>
-
-            <h1
-              data-hero-title
-              className="mt-4 whitespace-nowrap font-display text-[clamp(2.35rem,11vw,4.5rem)] font-black uppercase italic leading-[0.84] tracking-[-0.04em] text-white sm:mt-5 sm:text-[clamp(2.8rem,7.1vw,7.75rem)] sm:leading-[0.82] sm:tracking-[-0.045em] xl:text-[8.25rem]"
-            >
-              <span className="inline">{site.name} </span>
-              <span className="inline text-red">{site.edition}</span>
-            </h1>
-
-            <p
-              data-hero-body
-              className="mt-5 max-w-md border-l-[3px] border-red pl-4 font-sans text-sm font-medium leading-[1.65] tracking-[0.015em] text-ice/90 sm:mt-7 sm:pl-5 sm:text-base sm:leading-[1.8] lg:text-[17px]"
-            >
-              {site.description}
-            </p>
-          </div>
-        </div>
-
-        <div
-          data-hero-body
-          className="mx-auto flex w-full max-w-7xl items-end justify-between gap-4 pt-8"
-        >
-          <button
-            type="button"
-            onClick={() => scrollToSection("identity")}
-            className="group inline-flex items-center gap-3 font-mono text-[10px] font-bold uppercase tracking-[0.2em] text-white transition-colors hover:text-electric sm:text-xs sm:tracking-[0.22em]"
-          >
-            <span className="flex h-10 w-10 items-center justify-center rounded-sm bg-red transition-colors group-hover:bg-electric">
-              <ArrowDown className="h-4 w-4 text-white" />
-            </span>
-            Explore the story
-          </button>
-
-          <span className="hidden font-mono text-[10px] font-semibold uppercase tracking-[0.24em] text-sky md:inline">
-            {site.tagline}
-          </span>
-        </div>
-      </section>
+      {/* Dedicated scroll runway for the cinematic intro -> CH 02 3D camera transition */}
+      <IntroTransitionRunway />
 
       {/* SECTION 02 — BRAND IDENTITY (Dominant Editorial Card LEFT 46% · BMW RIGHT 45%) */}
       <section
         id="identity"
         data-story-chapter="2"
-        className="relative flex min-h-[100svh] flex-col justify-center px-4 pb-20 pt-[34svh] sm:px-6 lg:px-10 lg:py-28"
+        className="relative flex min-h-[100svh] flex-col justify-center px-4 pb-20 pt-[18svh] sm:px-6 lg:px-10 lg:pb-24 lg:pt-16"
       >
         <ChapterRule num="02" label="BRAND IDENTITY" align="left" accentClass="bg-red" />
 
@@ -763,7 +608,7 @@ export function ShowroomSections() {
         <div className="px-4 sm:px-6 lg:px-10">
           <ChapterRule num="07" label="PARTNER WITH US" align="left" accentClass="bg-red" />
         </div>
-        <div className="w-full border-t-4 border-red bg-night px-4 pb-10 pt-12 sm:px-6 sm:pb-12 sm:pt-16 lg:px-10">
+        <div className="w-full border-t-4 border-red bg-[rgba(7,12,32,0.78)] px-4 pb-10 pt-12 sm:px-6 sm:pb-12 sm:pt-16 lg:px-10">
           <div className="mx-auto w-full max-w-none sm:max-w-7xl">
             <div className="grid gap-10 lg:grid-cols-12">
               <div className="lg:col-span-6">

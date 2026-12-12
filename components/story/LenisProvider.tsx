@@ -19,6 +19,10 @@ gsap.registerPlugin(ScrollTrigger);
 
 interface ScrollContextValue {
   scrollProgressRef: MutableRefObject<number>;
+  introProgressRef: MutableRefObject<number>;
+  introTransitionRef: MutableRefObject<number>;
+  introSceneReady: boolean;
+  setIntroSceneReady: (ready: boolean) => void;
   activeSection: number;
   scrollToSection: (id: string) => void;
   scrollToY: (
@@ -44,6 +48,9 @@ export function useStoryScroll() {
 
 export function LenisProvider({ children }: { children: ReactNode }) {
   const scrollProgressRef = useRef(0);
+  const introProgressRef = useRef(0);
+  const introTransitionRef = useRef(0);
+  const [introSceneReady, setIntroSceneReady] = useState(false);
   const lenisRef = useRef<Lenis | null>(null);
   const scrollListenersRef = useRef<Set<(scrollY: number) => void>>(new Set());
   const [activeSection, setActiveSection] = useState(1);
@@ -86,22 +93,62 @@ export function LenisProvider({ children }: { children: ReactNode }) {
     }
 
     const sectionEls = gsap.utils.toArray<HTMLElement>("[data-story-chapter]");
+    const introRunwayEl = document.getElementById("opening-runway");
+    const transitionEl = document.getElementById("intro-transition");
     let cachedStarts: number[] = [];
+    let introStart = 0;
+    let introTravel = 1;
+    let transitionStart = 0;
+    let transitionEnd = 1;
 
     const measureSections = () => {
       const scrollY = window.scrollY;
       cachedStarts = sectionEls.map(
         (el) => el.getBoundingClientRect().top + scrollY
       );
+      if (introRunwayEl) {
+        const iRect = introRunwayEl.getBoundingClientRect();
+        introStart = iRect.top + scrollY;
+        introTravel = Math.max(1, introRunwayEl.offsetHeight - window.innerHeight);
+      }
+      if (transitionEl) {
+        const rect = transitionEl.getBoundingClientRect();
+        // Start as the sticky intro begins clearing so the full pullback and
+        // nose-orbit camera transition flows continuously into CH 02 with a
+        // compact, responsive scroll distance and zero dead gap.
+        transitionStart = Math.max(0, rect.top + scrollY - window.innerHeight * 0.65);
+        transitionEnd =
+          cachedStarts.length > 0
+            ? Math.max(transitionStart + 1, cachedStarts[0])
+            : Math.max(transitionStart + 1, rect.bottom + scrollY);
+      }
     };
 
     const updateStoryProgress = () => {
+      const scrollY = window.scrollY;
+      if (introRunwayEl) {
+        introProgressRef.current = Math.min(
+          1,
+          Math.max(0, (scrollY - introStart) / introTravel)
+        );
+      } else {
+        introProgressRef.current = 1;
+      }
+
+      if (transitionEl) {
+        introTransitionRef.current = Math.min(
+          1,
+          Math.max(0, (scrollY - transitionStart) / (transitionEnd - transitionStart))
+        );
+      } else {
+        introTransitionRef.current = 1;
+      }
+
       if (sectionEls.length < 2) return;
       if (cachedStarts.length !== sectionEls.length) {
         measureSections();
       }
 
-      const scrollY = window.scrollY;
       if (scrollY <= cachedStarts[0]) {
         scrollProgressRef.current = 0;
         return;
@@ -223,12 +270,16 @@ export function LenisProvider({ children }: { children: ReactNode }) {
   const contextValue = useMemo<ScrollContextValue>(
     () => ({
       scrollProgressRef,
+      introProgressRef,
+      introTransitionRef,
+      introSceneReady,
+      setIntroSceneReady,
       activeSection,
       scrollToSection,
       scrollToY,
       subscribeScroll,
     }),
-    [activeSection, scrollToSection, scrollToY, subscribeScroll]
+    [activeSection, introSceneReady, scrollToSection, scrollToY, subscribeScroll]
   );
 
   return (

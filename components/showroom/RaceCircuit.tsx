@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useRef } from "react";
 import { useFrame, useThree } from "@react-three/fiber";
 import * as THREE from "three";
+import { CircuitArchitecture } from "./CircuitArchitecture";
 
 /**
  * Deterministic PRNG for repeatable procedural PBR textures and instanced scattering.
@@ -1221,6 +1222,9 @@ export function RaceCircuit() {
         decay={2}
         color="#fff3da"
       />
+
+      {/* International motorsport venue architecture (gantry, grandstand, pit building) */}
+      <CircuitArchitecture />
     </group>
   );
 }

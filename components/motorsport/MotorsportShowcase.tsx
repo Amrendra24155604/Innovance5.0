@@ -87,7 +87,7 @@ export function MotorsportShowcase() {
   }, []);
 
   const handleScrub = useCallback((e: React.ChangeEvent<HTMLInputElement>) => {
-    const t = parseFloat(e.target.value);
+    const t = Number.parseFloat(e.target.value);
     const { sheet } = getTheatreShowcase();
     setTheatreActive(true);
     sheet.sequence.pause();

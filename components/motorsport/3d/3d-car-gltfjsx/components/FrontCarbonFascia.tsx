@@ -24,8 +24,8 @@ function createCarbonTwillMaps() {
 
   for (let y = 0; y < size; y += cell) {
     for (let x = 0; x < size; x += cell) {
-      const ix = (x / cell) | 0
-      const iy = (y / cell) | 0
+      const ix = Math.trunc(x / cell)
+      const iy = Math.trunc(y / cell)
       const phase = (ix + iy) % 4
       const isWarp = phase < 2
 

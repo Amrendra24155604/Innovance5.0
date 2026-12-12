@@ -130,14 +130,22 @@ export function LenisProvider({ children }: { children: ReactNode }) {
       });
     });
 
+    let active = true;
     const onLoad = () => ScrollTrigger.refresh();
     window.addEventListener("load", onLoad);
     window.addEventListener("resize", onLoad);
-    if (document.fonts?.ready) {
-      document.fonts.ready.then(() => ScrollTrigger.refresh());
+    if (document.fonts !== undefined) {
+      void document.fonts.ready
+        .then(() => {
+          if (active) ScrollTrigger.refresh();
+        })
+        .catch(() => {
+          // Non-fatal: scroll triggers remain active without font reload refresh.
+        });
     }
 
     return () => {
+      active = false;
       window.removeEventListener("load", onLoad);
       window.removeEventListener("resize", onLoad);
       masterTrigger.kill();

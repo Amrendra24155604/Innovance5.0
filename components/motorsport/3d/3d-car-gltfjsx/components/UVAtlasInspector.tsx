@@ -243,11 +243,15 @@ export default function UVAtlasInspector() {
 
                 <div className="mb-5 rounded-xl border border-white/10 bg-white/5 p-4">
 
-                    <label className="mb-2 block text-sm text-gray-300">
+                    <label
+                        htmlFor="bmw-mesh-select"
+                        className="mb-2 block text-sm text-gray-300"
+                    >
                         Select BMW mesh
                     </label>
 
                     <select
+                        id="bmw-mesh-select"
                         value={selectedName}
                         onChange={(event) =>
                             setSelectedName(event.target.value)

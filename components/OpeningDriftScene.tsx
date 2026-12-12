@@ -290,8 +290,9 @@ function sampleDriftState(
   return out;
 }
 
-/* ---------- Aerodynamic Slipstream Wind Streaks (1 InstancedMesh draw call) ---------- */
-const WIND_COUNT = 38;
+/* ---------- Aerodynamic Slipstream & Tarmac Speed Streaks (InstancedMesh) ---------- */
+const WIND_COUNT = 34;
+const TARMAC_STREAK_COUNT = 44;
 
 interface WindStreakData {
   x: number;
@@ -308,51 +309,86 @@ function createWindStreakSeeds(): WindStreakData[] {
     s = (s * 16807) % 2147483647;
     return (s - 1) / 2147483646;
   };
-  return Array.from({ length: WIND_COUNT }, (_, i) => {
-    const isHighCanopy = i < 10;
+  return Array.from({ length: WIND_COUNT }, () => {
+    const side = rand() > 0.5 ? 1 : -1;
     return {
-      x: isHighCanopy
-        ? (rand() - 0.5) * 2.2
-        : (rand() > 0.5 ? 1 : -1) * (1.48 + rand() * 3.2),
-      y: isHighCanopy ? 1.38 + rand() * 0.75 : 0.25 + rand() * 1.25,
-      z: -10 + rand() * 20,
-      speed: 24 + rand() * 18,
-      length: 1.3 + rand() * 2.4,
-      thick: 0.008,
+      // Keep streaks purely along outer aero flanks & upper peripheral edges — never cutting through the grille
+      x: side * (1.72 + rand() * 3.8),
+      y: 0.16 + rand() * 1.65,
+      z: -11 + rand() * 22,
+      speed: 26 + rand() * 20,
+      length: 0.9 + rand() * 1.9,
+      thick: 0.0065,
+    };
+  });
+}
+
+function createTarmacStreakSeeds(): WindStreakData[] {
+  let s = 9421;
+  const rand = () => {
+    s = (s * 16807) % 2147483647;
+    return (s - 1) / 2147483646;
+  };
+  return Array.from({ length: TARMAC_STREAK_COUNT }, (_, i) => {
+    const side = i % 2 === 0 ? -1 : 1;
+    // Cluster tightly around front tyre channels & wide asphalt shoulders for fast ground-level optical flow
+    const laneOffset = i < 20 ? 0.85 + rand() * 0.55 : 1.45 + rand() * 3.4;
+    return {
+      x: side * laneOffset,
+      y: 0.018 + rand() * 0.09,
+      z: -14 + rand() * 22,
+      speed: 22 + rand() * 10,
+      length: 0.35 + rand() * 0.95,
+      thick: 0.011 + rand() * 0.012,
     };
   });
 }
 
 function WindAirStreaks({
   speedMulRef,
+  portalRef,
   reducedMotion,
 }: {
   speedMulRef: MutableRefObject<number>;
+  portalRef: MutableRefObject<number>;
   reducedMotion: boolean;
 }) {
   const meshRef = useRef<THREE.InstancedMesh>(null);
   const matRef = useRef<THREE.MeshBasicMaterial>(null);
+  const tarmacRef = useRef<THREE.InstancedMesh>(null);
+  const tarmacMatRef = useRef<THREE.MeshBasicMaterial>(null);
+
   const seeds = useMemo(() => createWindStreakSeeds(), []);
+  const tarmacSeeds = useMemo(() => createTarmacStreakSeeds(), []);
+
   const zPosRef = useRef<Float32Array>(
     Float32Array.from(seeds.map((d) => d.z))
+  );
+  const tarmacZRef = useRef<Float32Array>(
+    Float32Array.from(tarmacSeeds.map((d) => d.z))
   );
   const dummyRef = useRef<THREE.Object3D>(new THREE.Object3D());
 
   useFrame((_, delta) => {
     const mesh = meshRef.current;
     const mat = matRef.current;
-    if (!mesh || !mat || reducedMotion) return;
+    const tarmac = tarmacRef.current;
+    const tarmacMat = tarmacMatRef.current;
+    if (!mesh || !mat || !tarmac || !tarmacMat || reducedMotion) return;
 
     const dt = Math.min(delta, 0.05);
     const speedFactor = speedMulRef.current;
-    mat.opacity = THREE.MathUtils.clamp(0.08 + speedFactor * 0.07, 0.09, 0.24);
-
-    const zArr = zPosRef.current;
+    const portalFade = 1 - portalRef.current;
     const dummy = dummyRef.current;
+
+    mat.opacity =
+      THREE.MathUtils.clamp(0.06 + speedFactor * 0.06, 0.06, 0.17) *
+      portalFade;
+    const zArr = zPosRef.current;
     for (let i = 0; i < WIND_COUNT; i++) {
       const d = seeds[i];
-      let z = zArr[i] + dt * d.speed * (0.75 + speedFactor * 0.7);
-      if (z > 9.5) z -= 20;
+      let z = zArr[i] + dt * d.speed * (0.8 + speedFactor * 0.72);
+      if (z > 9.5) z -= 22;
       zArr[i] = z;
 
       dummy.position.set(d.x, d.y, z);
@@ -365,27 +401,65 @@ function WindAirStreaks({
       mesh.setMatrixAt(i, dummy.matrix);
     }
     mesh.instanceMatrix.needsUpdate = true;
+
+    tarmacMat.opacity =
+      THREE.MathUtils.clamp(0.11 + speedFactor * 0.08, 0.1, 0.24) *
+      portalFade;
+    const tzArr = tarmacZRef.current;
+    for (let i = 0; i < TARMAC_STREAK_COUNT; i++) {
+      const d = tarmacSeeds[i];
+      let z = tzArr[i] + dt * d.speed * (0.85 + speedFactor * 0.65);
+      if (z > 7.0) z -= 22;
+      tzArr[i] = z;
+
+      dummy.position.set(d.x, d.y, z);
+      dummy.scale.set(
+        d.thick,
+        0.004,
+        d.length * (0.75 + speedFactor * 0.7)
+      );
+      dummy.updateMatrix();
+      tarmac.setMatrixAt(i, dummy.matrix);
+    }
+    tarmac.instanceMatrix.needsUpdate = true;
   });
 
   if (reducedMotion) return null;
 
   return (
-    <instancedMesh
-      ref={meshRef}
-      args={[undefined, undefined, WIND_COUNT]}
-      frustumCulled={false}
-    >
-      <boxGeometry args={[1, 1, 1]} />
-      <meshBasicMaterial
-        ref={matRef}
-        color="#dceeff"
-        transparent
-        opacity={0.22}
-        blending={THREE.AdditiveBlending}
-        depthWrite={false}
-        toneMapped={false}
-      />
-    </instancedMesh>
+    <>
+      <instancedMesh
+        ref={meshRef}
+        args={[undefined, undefined, WIND_COUNT]}
+        frustumCulled={false}
+      >
+        <boxGeometry args={[1, 1, 1]} />
+        <meshBasicMaterial
+          ref={matRef}
+          color="#c6e2ff"
+          transparent
+          opacity={0.14}
+          blending={THREE.AdditiveBlending}
+          depthWrite={false}
+          toneMapped={false}
+        />
+      </instancedMesh>
+      <instancedMesh
+        ref={tarmacRef}
+        args={[undefined, undefined, TARMAC_STREAK_COUNT]}
+        frustumCulled={false}
+      >
+        <boxGeometry args={[1, 1, 1]} />
+        <meshBasicMaterial
+          ref={tarmacMatRef}
+          color="#b2c6dc"
+          transparent
+          opacity={0.18}
+          depthWrite={false}
+          toneMapped={false}
+        />
+      </instancedMesh>
+    </>
   );
 }
 
@@ -463,12 +537,14 @@ function WheelSmokeCluster({
   biasX: number;
 }) {
   const groupRef = useRef<THREE.Group>(null);
+  const elapsedRef = useRef(0);
   const seeds = useMemo(() => createSmokeSeeds(seedNum), [seedNum]);
 
-  useFrame(({ clock }) => {
+  useFrame((_, delta) => {
     const group = groupRef.current;
     if (!group) return;
-    const t = clock.elapsedTime;
+    elapsedRef.current += Math.min(delta, 0.05);
+    const t = elapsedRef.current;
     const drift = driftRef.current;
     const speedFactor = speedMulRef.current;
     const baseOpacity = THREE.MathUtils.clamp(0.08 + drift * 0.28, 0.07, 0.36);
@@ -555,10 +631,64 @@ function WheelDriftSmoke({
   );
 }
 
-/* ---------- Isolated Cloned BMW M Hybrid V8 + Wheel Pivots + Lights ---------- */
+/* ---------- Isolated Cloned BMW M Hybrid V8 + Wheel Pivots + Spin Blur + Lights ---------- */
+function createWheelBlurTexture(): THREE.CanvasTexture {
+  const size = 256;
+  const canvas = document.createElement("canvas");
+  canvas.width = size;
+  canvas.height = size;
+  const ctx = canvas.getContext("2d")!;
+  const cx = size / 2;
+  const cy = size / 2;
+
+  ctx.clearRect(0, 0, size, size);
+
+  // Subtle dark radial spoke motion smudge
+  for (let i = 0; i < 24; i++) {
+    const a0 = (i / 24) * Math.PI * 2;
+    const a1 = a0 + 0.14;
+    ctx.beginPath();
+    ctx.moveTo(cx, cy);
+    ctx.arc(cx, cy, size * 0.45, a0, a1);
+    ctx.closePath();
+    ctx.fillStyle =
+      i % 2 === 0
+        ? "rgba(215, 228, 245, 0.24)"
+        : "rgba(30, 42, 68, 0.34)";
+    ctx.fill();
+  }
+
+  // Concentric high-speed alloy rim rings
+  const ringGrad = ctx.createRadialGradient(
+    cx,
+    cy,
+    size * 0.1,
+    cx,
+    cy,
+    size * 0.49
+  );
+  ringGrad.addColorStop(0.0, "rgba(180, 195, 215, 0.1)");
+  ringGrad.addColorStop(0.38, "rgba(220, 232, 248, 0.32)");
+  ringGrad.addColorStop(0.68, "rgba(165, 185, 210, 0.28)");
+  ringGrad.addColorStop(0.84, "rgba(230, 242, 255, 0.48)");
+  ringGrad.addColorStop(0.92, "rgba(226, 35, 26, 0.3)");
+  ringGrad.addColorStop(1.0, "rgba(0, 0, 0, 0)");
+
+  ctx.fillStyle = ringGrad;
+  ctx.beginPath();
+  ctx.arc(cx, cy, size * 0.49, 0, Math.PI * 2);
+  ctx.fill();
+
+  const tex = new THREE.CanvasTexture(canvas);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  return tex;
+}
+
 interface WheelRigEntry {
   spinPivot: THREE.Group;
   steerPivot: THREE.Group | null;
+  blurDisc: THREE.Mesh;
+  blurMat: THREE.MeshBasicMaterial;
   radius: number;
 }
 
@@ -584,6 +714,8 @@ function ClonedBMWVehicle({
   const frontBumperMeshRef = useRef<THREE.Mesh | null>(null);
   const frontBumperMiscMeshRef = useRef<THREE.Mesh | null>(null);
   const wheelsRef = useRef<WheelRigEntry[]>([]);
+  const wheelBlurGeoRef = useRef<THREE.CircleGeometry | null>(null);
+  const wheelBlurTex = useMemo(() => createWheelBlurTexture(), []);
   const [decalsReady, setDecalsReady] = useState(false);
 
   // Clone the cached GLTF hierarchy and exterior paint material so shared resources are never mutated.
@@ -617,8 +749,13 @@ function ClonedBMWVehicle({
   useEffect(() => {
     return () => {
       clonedAsset.clonedPaintMat?.dispose();
+      wheelBlurTex.dispose();
+      wheelBlurGeoRef.current?.dispose();
+      for (const entry of wheelsRef.current) {
+        entry.blurMat.dispose();
+      }
     };
-  }, [clonedAsset]);
+  }, [clonedAsset, wheelBlurTex]);
 
   // Normalize scale via actual bounding box, ground all 4 tyres at y = 0, and wire axle pivots.
   useLayoutEffect(() => {
@@ -759,6 +896,43 @@ function ClonedBMWVehicle({
     const tmpTyreBox = new THREE.Box3();
     const tmpWorldCenter = new THREE.Vector3();
     const tmpTyreSize = new THREE.Vector3();
+    const alignScale = align.scale.x || 1;
+
+    if (!wheelBlurGeoRef.current) {
+      wheelBlurGeoRef.current = new THREE.CircleGeometry(1, 32);
+    }
+
+    const ensureWheelBlurDisc = (
+      wName: string,
+      spinPivot: THREE.Group,
+      radius: number,
+      tyreWidth: number,
+      outerSign: number
+    ) => {
+      const existingDisc = spinPivot.getObjectByName(`${wName}_BlurDisc`);
+      if (
+        existingDisc instanceof THREE.Mesh &&
+        existingDisc.material instanceof THREE.MeshBasicMaterial
+      ) {
+        return { blurDisc: existingDisc, blurMat: existingDisc.material };
+      }
+
+      const blurMat = new THREE.MeshBasicMaterial({
+        map: wheelBlurTex,
+        transparent: true,
+        opacity: 0,
+        side: THREE.DoubleSide,
+        depthWrite: false,
+        toneMapped: false,
+      });
+      const blurDisc = new THREE.Mesh(wheelBlurGeoRef.current!, blurMat);
+      blurDisc.name = `${wName}_BlurDisc`;
+      blurDisc.rotation.y = Math.PI / 2;
+      blurDisc.scale.setScalar((radius * 0.67) / alignScale);
+      blurDisc.position.set((outerSign * tyreWidth * 0.43) / alignScale, 0, 0);
+      spinPivot.add(blurDisc);
+      return { blurDisc, blurMat };
+    };
 
     for (const wName of WHEEL_ROOT_NAMES) {
       const wheelGroup = root.getObjectByName(wName);
@@ -768,11 +942,23 @@ function ClonedBMWVehicle({
       const existingSpin = wheelGroup.getObjectByName(`${wName}_SpinPivot`);
       if (existingSpin instanceof THREE.Group) {
         tmpTyreBox.setFromObject(existingSpin);
+        tmpTyreBox.getCenter(tmpWorldCenter);
         tmpTyreBox.getSize(tmpTyreSize);
+        const radius = Math.max(0.2, tmpTyreSize.y * 0.5);
+        const outerSign = tmpWorldCenter.x >= 0 ? 1 : -1;
+        const { blurDisc, blurMat } = ensureWheelBlurDisc(
+          wName,
+          existingSpin,
+          radius,
+          tmpTyreSize.x || 0.34,
+          outerSign
+        );
         wheelEntries.push({
           spinPivot: existingSpin,
           steerPivot: existingSteer instanceof THREE.Group ? existingSteer : null,
-          radius: Math.max(0.2, tmpTyreSize.y * 0.5),
+          blurDisc,
+          blurMat,
+          radius,
         });
         continue;
       }
@@ -799,6 +985,7 @@ function ClonedBMWVehicle({
       tmpTyreBox.getSize(tmpTyreSize);
       const radius = Math.max(0.2, tmpTyreSize.y * 0.5);
       const localCenter = wheelGroup.worldToLocal(tmpWorldCenter.clone());
+      const outerSign = tmpWorldCenter.x >= 0 ? 1 : -1;
 
       const isFront = wName === "wheel_FL" || wName === "wheel_FR";
       const steerPivot = isFront ? new THREE.Group() : null;
@@ -819,25 +1006,46 @@ function ClonedBMWVehicle({
         spinPivot.attach(part);
       }
 
-      wheelEntries.push({ spinPivot, steerPivot, radius });
+      const { blurDisc, blurMat } = ensureWheelBlurDisc(
+        wName,
+        spinPivot,
+        radius,
+        tmpTyreSize.x || 0.34,
+        outerSign
+      );
+
+      wheelEntries.push({
+        spinPivot,
+        steerPivot,
+        blurDisc,
+        blurMat,
+        radius,
+      });
     }
 
     wheelsRef.current = wheelEntries;
     setDecalsReady(true);
-  }, [clonedAsset, onModelReady]);
+  }, [clonedAsset, onModelReady, wheelBlurTex]);
 
   useFrame((_, delta) => {
-    if (reducedMotion) return;
     const dt = Math.min(delta, 0.05);
-    const speed = wheelSpeedRef.current;
-    const steer = frontSteerRef.current;
+    const speed = reducedMotion ? 0 : wheelSpeedRef.current;
+    const steer = reducedMotion ? 0 : frontSteerRef.current;
+    const blurOpacity = reducedMotion
+      ? 0
+      : THREE.MathUtils.clamp((speed - 8) / 28, 0, 0.72);
 
     const entries = wheelsRef.current;
     for (let i = 0; i < entries.length; i++) {
       const entry = entries[i];
-      const angularVelocity = speed / Math.max(0.2, entry.radius);
-      entry.spinPivot.rotation.x -= dt * angularVelocity;
-      if (entry.steerPivot) {
+      if (!reducedMotion) {
+        const angularVelocity = speed / Math.max(0.2, entry.radius);
+        entry.spinPivot.rotation.x -= dt * angularVelocity;
+        // Async texture rotation prevents stroboscopic wagon-wheel spoke freeze
+        entry.blurDisc.rotation.z -= dt * 13.7;
+      }
+      entry.blurMat.opacity = blurOpacity;
+      if (entry.steerPivot && !reducedMotion) {
         entry.steerPivot.rotation.y = THREE.MathUtils.damp(
           entry.steerPivot.rotation.y,
           steer,
@@ -924,6 +1132,8 @@ function OpeningDriftRig({
   const carGroupRef = useRef<THREE.Group>(null);
   const skyGroupRef = useRef<THREE.Group>(null);
   const keyLightRef = useRef<THREE.DirectionalLight>(null);
+  const sweepLightARef = useRef<THREE.PointLight>(null);
+  const sweepLightBRef = useRef<THREE.PointLight>(null);
 
   // 3 tiled copies of Bhaiya's exact RaceCircuit sharing 1x generated geometries & materials
   const tileMasterRef = useRef<THREE.Group>(null);
@@ -935,11 +1145,18 @@ function OpeningDriftRig({
   const prevProgressRef = useRef(0);
   const scrollBoostRef = useRef(0);
   const phaseRef = useRef(0);
+  const portalRef = useRef(0);
+  const elapsedRef = useRef(0);
   const wheelSpeedRef = useRef(reducedMotion ? 0 : 18.0);
   const speedMulRef = useRef(1.0);
   const driftIntensityRef = useRef(0.15);
   const frontSteerRef = useRef(0);
   const smoothRoadYawRef = useRef(0);
+  const camChaseXRef = useRef(0);
+  const camChaseZRef = useRef(0);
+  const camChaseYawRef = useRef(0);
+  const camInitRef = useRef(false);
+  const carPitchRef = useRef(0);
   const firstFrameFiredRef = useRef(false);
   const modelReadyRef = useRef(false);
 
@@ -1121,7 +1338,8 @@ function OpeningDriftRig({
   useFrame((state, delta) => {
     const dt = Math.min(delta, 0.05);
     const inPortalStage = progressRef.current >= 0.8;
-    const dampFactor = reducedMotion ? 100 : inPortalStage ? 22.0 : 8.5;
+    // Lenis already eases scroll position, so use tighter tracking to avoid double-lag
+    const dampFactor = reducedMotion ? 100 : inPortalStage ? 26.0 : 18.0;
     smoothProgressRef.current = THREE.MathUtils.damp(
       smoothProgressRef.current,
       progressRef.current,
@@ -1231,6 +1449,11 @@ function OpeningDriftRig({
       0.82,
       0.95
     );
+    portalRef.current = portalT;
+    const motionAlive = 1 - portalT;
+    elapsedRef.current += dt;
+    const tSec = elapsedRef.current;
+
     const activeVBias = isMobileViewport
       ? THREE.MathUtils.lerp(-0.21, 0.0, portalT)
       : lerpNum(-0.02, 0.0, portalT);
@@ -1240,7 +1463,8 @@ function OpeningDriftRig({
       : isTabletViewport
         ? lerpNum(1.16, 1.0, portalT)
         : 1.0;
-    let activeFov = s.fov + Math.min(3.5, scrollBoostRef.current * 2.2) * (1 - portalT);
+    let activeFov =
+      s.fov + Math.min(5.0, scrollBoostRef.current * 3.1) * motionAlive;
 
     if (isMobileViewport) {
       const aspect = size.width / Math.max(size.height, 1);
@@ -1250,34 +1474,100 @@ function OpeningDriftRig({
         1.32
       );
       camScale = THREE.MathUtils.lerp(1.48 * narrowComp, 1.0, portalT);
-      activeFov = s.fov + 6 * (1 - portalT);
+      activeFov = s.fov + 6 * motionAlive;
     } else {
       camScale *= 1 + Math.abs(activeBias) * 0.3;
     }
 
-    // Place car onto active road centerline + lateral drift offset
-    const lat = s.carLateral * lateralWeight;
+    // Organic micro-lane weave + matching counter-steer so the car hunts the racing line at speed
+    const microLane = reducedMotion
+      ? 0
+      : (Math.sin(tSec * 1.05) * 0.11 + Math.sin(tSec * 2.15) * 0.038) *
+        lateralWeight *
+        motionAlive;
+    const microYaw = reducedMotion
+      ? 0
+      : (Math.cos(tSec * 1.05) * 0.022 + Math.cos(tSec * 2.15) * 0.01) *
+        motionAlive;
+    frontSteerRef.current = reducedMotion
+      ? 0
+      : s.frontSteer - microYaw * 0.85;
+
+    // Place car onto active road centerline + lateral drift + live lane weave
+    const lat = s.carLateral * lateralWeight + microLane;
     const carX = roadX + lat * cosY;
     const carZ = -lat * sinY;
-    const blendedYaw = rYaw + s.carYaw;
+    const blendedYaw = rYaw + s.carYaw + microYaw;
+
+    // Decoupled chase-camera lag: camera trails slightly behind lateral/curve shifts, then converges in Stage 05
+    if (!camInitRef.current || reducedMotion) {
+      camChaseXRef.current = carX;
+      camChaseZRef.current = carZ;
+      camChaseYawRef.current = rYaw;
+      camInitRef.current = true;
+    } else {
+      const chaseLambda = THREE.MathUtils.lerp(5.2, 24.0, portalT);
+      camChaseXRef.current = THREE.MathUtils.damp(
+        camChaseXRef.current,
+        carX,
+        chaseLambda,
+        dt
+      );
+      camChaseZRef.current = THREE.MathUtils.damp(
+        camChaseZRef.current,
+        carZ,
+        chaseLambda,
+        dt
+      );
+      camChaseYawRef.current = THREE.MathUtils.damp(
+        camChaseYawRef.current,
+        rYaw,
+        chaseLambda,
+        dt
+      );
+    }
+
+    const chaseX = camChaseXRef.current;
+    const chaseZ = camChaseZRef.current;
+    const chaseCosY = Math.cos(camChaseYawRef.current);
+    const chaseSinY = Math.sin(camChaseYawRef.current);
+
+    // Out-of-phase camera-car suspension vibration + longitudinal throttle distance surge
+    const camBobX = reducedMotion
+      ? 0
+      : (Math.sin(tSec * 6.8) * 0.014 + Math.cos(tSec * 14.3) * 0.005) *
+        totalSpeedMul *
+        motionAlive;
+    const camBobY = reducedMotion
+      ? 0
+      : (Math.cos(tSec * 9.4) * 0.012 + Math.sin(tSec * 17.1) * 0.004) *
+        totalSpeedMul *
+        motionAlive;
+    const surgePushZ = reducedMotion
+      ? 0
+      : -scrollBoostRef.current * 0.34 * motionAlive;
 
     // On mobile (<768px), keep complete front silhouette (including splitter) cleanly framed
     // and smoothly converge into the exact ultra-zoom panel framing during Stage 05.
     const mobileCamXFactor = lerpNum(0.42, 1.0, portalT);
-    const camLocalX = s.camOffset[0] * (isMobileViewport ? mobileCamXFactor : 1.0) * camScale;
-    const camLocalZ = s.camOffset[2] * camScale;
+    const camLocalX =
+      s.camOffset[0] * (isMobileViewport ? mobileCamXFactor : 1.0) * camScale +
+      camBobX;
+    const camLocalZ = s.camOffset[2] * camScale + surgePushZ;
     state.camera.position.set(
-      carX + camLocalX * cosY + camLocalZ * sinY,
-      s.camOffset[1],
-      carZ - camLocalX * sinY + camLocalZ * cosY
+      chaseX + camLocalX * chaseCosY + camLocalZ * chaseSinY,
+      s.camOffset[1] + camBobY,
+      chaseZ - camLocalX * chaseSinY + camLocalZ * chaseCosY
     );
 
+    const tgtX = lerpNum(chaseX, carX, 0.78);
+    const tgtZ = lerpNum(chaseZ, carZ, 0.78);
     const tgtLocalX = s.targetOffset[0];
     const tgtLocalZ = s.targetOffset[2];
     state.camera.lookAt(
-      carX + tgtLocalX * cosY + tgtLocalZ * sinY,
+      tgtX + tgtLocalX * cosY + tgtLocalZ * sinY,
       s.targetOffset[1],
-      carZ - tgtLocalX * sinY + tgtLocalZ * cosY
+      tgtZ - tgtLocalX * sinY + tgtLocalZ * cosY
     );
 
     if (skyGroupRef.current) {
@@ -1318,19 +1608,61 @@ function OpeningDriftRig({
     if (carGroupRef.current && modelReadyRef.current) {
       const aeroHeave = reducedMotion
         ? 0
-        : Math.sin(state.clock.elapsedTime * 13.0) * 0.0035 * totalSpeedMul;
+        : (Math.sin(tSec * 13.0) * 0.0075 + Math.cos(tSec * 23.0) * 0.0022) *
+          totalSpeedMul *
+          motionAlive;
       const aeroRoll = reducedMotion
         ? 0
-        : Math.cos(state.clock.elapsedTime * 8.5) * 0.0022 * totalSpeedMul;
+        : Math.cos(tSec * 8.5) * 0.0042 * totalSpeedMul * motionAlive;
+      const targetSquat = reducedMotion
+        ? 0
+        : (scrollBoostRef.current * 0.015 +
+            Math.sin(tSec * 15.5) * 0.0038 * totalSpeedMul) *
+          motionAlive;
+      carPitchRef.current = THREE.MathUtils.damp(
+        carPitchRef.current,
+        targetSquat,
+        8.5,
+        dt
+      );
       carGroupRef.current.position.set(carX, aeroHeave, carZ);
+      carGroupRef.current.rotation.x = carPitchRef.current;
       carGroupRef.current.rotation.y = blendedYaw;
-      carGroupRef.current.rotation.z = s.carRoll + aeroRoll;
+      carGroupRef.current.rotation.z = s.carRoll * motionAlive + aeroRoll;
     }
 
     if (keyLightRef.current) {
       keyLightRef.current.position.set(carX + 10.0, 15.0, carZ - 16.0);
       keyLightRef.current.target.position.set(carX, 0, carZ);
       keyLightRef.current.target.updateMatrixWorld();
+    }
+
+    // Sweeping overhead floodlight reflections synced continuously with tile phase (3 passes/tile)
+    if (sweepLightARef.current) {
+      const normA = (phase * 3) % 1;
+      const localZA = lerpNum(-15, 15, normA);
+      const localXA = 1.6;
+      sweepLightARef.current.position.set(
+        carX + localXA * cosY + localZA * sinY,
+        2.55,
+        carZ - localXA * sinY + localZA * cosY
+      );
+      sweepLightARef.current.intensity = reducedMotion
+        ? 0
+        : 22 * Math.sin(normA * Math.PI) * motionAlive;
+    }
+    if (sweepLightBRef.current) {
+      const normB = (phase * 3 + 0.5) % 1;
+      const localZB = lerpNum(-15, 15, normB);
+      const localXB = -1.6;
+      sweepLightBRef.current.position.set(
+        carX + localXB * cosY + localZB * sinY,
+        2.45,
+        carZ - localXB * sinY + localZB * cosY
+      );
+      sweepLightBRef.current.intensity = reducedMotion
+        ? 0
+        : 16 * Math.sin(normB * Math.PI) * motionAlive;
     }
 
     if (modelReadyRef.current && !firstFrameFiredRef.current) {
@@ -1400,6 +1732,23 @@ function OpeningDriftRig({
         distance={22}
         color="#0096FF"
       />
+      {/* Moving overhead floodlight bands casting live highlights across the glossy hood & bodywork */}
+      <pointLight
+        ref={sweepLightARef}
+        position={[1.6, 2.55, -8]}
+        intensity={0}
+        distance={16}
+        decay={1.8}
+        color="#e8f4ff"
+      />
+      <pointLight
+        ref={sweepLightBRef}
+        position={[-1.6, 2.45, 4]}
+        intensity={0}
+        distance={16}
+        decay={1.8}
+        color="#fff0d6"
+      />
 
       {/* Infinite 3-tile RaceCircuit treadmill (1 master + 2 shared-resource clones) */}
       <group ref={tileAheadRef} name="opening-track-tile-ahead" />
@@ -1422,6 +1771,7 @@ function OpeningDriftRig({
         />
         <WindAirStreaks
           speedMulRef={speedMulRef}
+          portalRef={portalRef}
           reducedMotion={reducedMotion}
         />
         <ContactShadows

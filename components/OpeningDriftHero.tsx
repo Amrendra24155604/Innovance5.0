@@ -3,6 +3,7 @@
 import dynamic from "next/dynamic";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { ArrowDown } from "lucide-react";
+import { useOptionalStoryScroll } from "@/components/story/LenisProvider";
 
 const OpeningDriftScene = dynamic(() => import("./OpeningDriftScene"), {
   ssr: false,
@@ -96,8 +97,12 @@ function easeInOutCubic(t: number): number {
 
 export function OpeningDriftHero() {
   const runwayRef = useRef<HTMLElement>(null);
+  const runwayBoundsRef = useRef({ top: 0, travel: 1, height: 1 });
   const progressRef = useRef(0);
   const lastStageRef = useRef(0);
+  const storyScroll = useOptionalStoryScroll();
+  const subscribeScroll = storyScroll?.subscribeScroll;
+  const scrollToY = storyScroll?.scrollToY;
 
   const chromeRef = useRef<HTMLDivElement>(null);
   const topBarRef = useRef<HTMLDivElement>(null);
@@ -125,14 +130,28 @@ export function OpeningDriftHero() {
     setSceneFallback(true);
   }, []);
 
-  const syncFromScroll = useCallback(() => {
+  const measureRunway = useCallback(() => {
     const runway = runwayRef.current;
     if (!runway) return;
-
     const rect = runway.getBoundingClientRect();
-    const totalTravel = Math.max(1, runway.offsetHeight - window.innerHeight);
-    const p = Math.max(0, Math.min(1, -rect.top / totalTravel));
-    progressRef.current = p;
+    const height = runway.offsetHeight;
+    runwayBoundsRef.current = {
+      top: rect.top + window.scrollY,
+      height,
+      travel: Math.max(1, height - window.innerHeight),
+    };
+  }, []);
+
+  const syncFromScroll = useCallback(
+    (scrollYOverride?: number) => {
+      const runway = runwayRef.current;
+      if (!runway) return;
+
+      const { top, travel } = runwayBoundsRef.current;
+      const scrollY =
+        typeof scrollYOverride === "number" ? scrollYOverride : window.scrollY;
+      const p = Math.max(0, Math.min(1, (scrollY - top) / travel));
+      progressRef.current = p;
 
     const nextStage = p < 0.16 ? 0 : p < 0.43 ? 1 : p < 0.69 ? 2 : 3;
     if (nextStage !== lastStageRef.current) {
@@ -218,38 +237,71 @@ export function OpeningDriftHero() {
       observer.observe(runway);
     }
 
+    measureRunway();
     syncFromScroll();
-    window.addEventListener("scroll", syncFromScroll, { passive: true });
-    window.addEventListener("resize", syncFromScroll, { passive: true });
+
+    const handleResize = () => {
+      measureRunway();
+      syncFromScroll();
+    };
+
+    const unsubscribeLenis = subscribeScroll?.((scrollY) => {
+      syncFromScroll(scrollY);
+    });
+    const nativeFallback = () => syncFromScroll();
+    if (!unsubscribeLenis) {
+      window.addEventListener("scroll", nativeFallback, { passive: true });
+    }
+    window.addEventListener("resize", handleResize, { passive: true });
+
+    let resizeObserver: ResizeObserver | null = null;
+    if (runway && typeof ResizeObserver !== "undefined") {
+      resizeObserver = new ResizeObserver(handleResize);
+      resizeObserver.observe(runway);
+    }
 
     return () => {
       mq.removeEventListener("change", updateMotion);
       observer?.disconnect();
-      window.removeEventListener("scroll", syncFromScroll);
-      window.removeEventListener("resize", syncFromScroll);
+      resizeObserver?.disconnect();
+      unsubscribeLenis?.();
+      window.removeEventListener("scroll", nativeFallback);
+      window.removeEventListener("resize", handleResize);
     };
-  }, [syncFromScroll]);
+  }, [measureRunway, subscribeScroll, syncFromScroll]);
 
   const scrollToStage = (targetProgress: number) => {
-    const runway = runwayRef.current;
-    if (!runway) return;
-    const runwayTop = runway.getBoundingClientRect().top + window.scrollY;
-    const totalTravel = Math.max(1, runway.offsetHeight - window.innerHeight);
-    window.scrollTo({
-      top: runwayTop + targetProgress * totalTravel,
-      behavior: reducedMotion ? "auto" : "smooth",
-    });
+    measureRunway();
+    const { top, travel } = runwayBoundsRef.current;
+    const targetTop = top + targetProgress * travel;
+    if (scrollToY) {
+      scrollToY(targetTop, {
+        duration: 1.15,
+        immediate: reducedMotion,
+      });
+    } else {
+      window.scrollTo({
+        top: targetTop,
+        behavior: reducedMotion ? "auto" : "smooth",
+      });
+    }
   };
 
   const skipToLanding = () => {
-    const runway = runwayRef.current;
-    if (!runway) return;
-    const targetTop =
-      runway.getBoundingClientRect().top + window.scrollY + runway.offsetHeight;
-    window.scrollTo({
-      top: targetTop,
-      behavior: reducedMotion ? "auto" : "smooth",
-    });
+    measureRunway();
+    const { top, height } = runwayBoundsRef.current;
+    const targetTop = top + height;
+    if (scrollToY) {
+      scrollToY(targetTop, {
+        duration: 1.2,
+        immediate: reducedMotion,
+      });
+    } else {
+      window.scrollTo({
+        top: targetTop,
+        behavior: reducedMotion ? "auto" : "smooth",
+      });
+    }
   };
 
   const stage = EDITORIAL_STAGES[activeStage] ?? EDITORIAL_STAGES[0];

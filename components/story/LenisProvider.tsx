@@ -2,8 +2,10 @@
 
 import {
   createContext,
+  useCallback,
   useContext,
   useEffect,
+  useMemo,
   useRef,
   useState,
   type MutableRefObject,
@@ -19,9 +21,18 @@ interface ScrollContextValue {
   scrollProgressRef: MutableRefObject<number>;
   activeSection: number;
   scrollToSection: (id: string) => void;
+  scrollToY: (
+    targetY: number,
+    options?: { duration?: number; immediate?: boolean }
+  ) => void;
+  subscribeScroll: (cb: (scrollY: number) => void) => () => void;
 }
 
 const ScrollContext = createContext<ScrollContextValue | null>(null);
+
+export function useOptionalStoryScroll() {
+  return useContext(ScrollContext);
+}
 
 export function useStoryScroll() {
   const ctx = useContext(ScrollContext);
@@ -34,6 +45,7 @@ export function useStoryScroll() {
 export function LenisProvider({ children }: { children: ReactNode }) {
   const scrollProgressRef = useRef(0);
   const lenisRef = useRef<Lenis | null>(null);
+  const scrollListenersRef = useRef<Set<(scrollY: number) => void>>(new Set());
   const [activeSection, setActiveSection] = useState(1);
 
   useEffect(() => {
@@ -43,22 +55,34 @@ export function LenisProvider({ children }: { children: ReactNode }) {
 
     let lenis: Lenis | null = null;
     let tickerFn: ((time: number) => void) | null = null;
+    let nativeScrollFallback: (() => void) | null = null;
 
     if (!reduceMotion) {
       lenis = new Lenis({
-        lerp: 0.16,
+        lerp: 0.095,
         smoothWheel: true,
-        wheelMultiplier: 1.0,
+        wheelMultiplier: 0.9,
+        autoRaf: false,
       });
       lenisRef.current = lenis;
 
-      lenis.on("scroll", ScrollTrigger.update);
+      lenis.on("scroll", (instance: Lenis) => {
+        ScrollTrigger.update();
+        const y = instance.scroll;
+        scrollListenersRef.current.forEach((cb) => cb(y));
+      });
 
       tickerFn = (time: number) => {
         lenis?.raf(time * 1000);
       };
       gsap.ticker.add(tickerFn);
       gsap.ticker.lagSmoothing(0);
+    } else {
+      nativeScrollFallback = () => {
+        const y = window.scrollY;
+        scrollListenersRef.current.forEach((cb) => cb(y));
+      };
+      window.addEventListener("scroll", nativeScrollFallback, { passive: true });
     }
 
     const sectionEls = gsap.utils.toArray<HTMLElement>("[data-story-chapter]");
@@ -148,6 +172,9 @@ export function LenisProvider({ children }: { children: ReactNode }) {
       active = false;
       window.removeEventListener("load", onLoad);
       window.removeEventListener("resize", onLoad);
+      if (nativeScrollFallback) {
+        window.removeEventListener("scroll", nativeScrollFallback);
+      }
       masterTrigger.kill();
       sectionTriggers.forEach((st) => st.kill());
       if (tickerFn) gsap.ticker.remove(tickerFn);
@@ -156,7 +183,7 @@ export function LenisProvider({ children }: { children: ReactNode }) {
     };
   }, []);
 
-  const scrollToSection = (id: string) => {
+  const scrollToSection = useCallback((id: string) => {
     const target = document.getElementById(id);
     if (!target) return;
     if (lenisRef.current) {
@@ -164,12 +191,48 @@ export function LenisProvider({ children }: { children: ReactNode }) {
     } else {
       target.scrollIntoView({ behavior: "smooth" });
     }
-  };
+  }, []);
+
+  const scrollToY = useCallback(
+    (
+      targetY: number,
+      options?: { duration?: number; immediate?: boolean }
+    ) => {
+      if (lenisRef.current) {
+        lenisRef.current.scrollTo(targetY, {
+          duration: options?.duration ?? 1.15,
+          immediate: options?.immediate ?? false,
+        });
+      } else {
+        window.scrollTo({
+          top: targetY,
+          behavior: options?.immediate ? "auto" : "smooth",
+        });
+      }
+    },
+    []
+  );
+
+  const subscribeScroll = useCallback((cb: (scrollY: number) => void) => {
+    scrollListenersRef.current.add(cb);
+    return () => {
+      scrollListenersRef.current.delete(cb);
+    };
+  }, []);
+
+  const contextValue = useMemo<ScrollContextValue>(
+    () => ({
+      scrollProgressRef,
+      activeSection,
+      scrollToSection,
+      scrollToY,
+      subscribeScroll,
+    }),
+    [activeSection, scrollToSection, scrollToY, subscribeScroll]
+  );
 
   return (
-    <ScrollContext.Provider
-      value={{ scrollProgressRef, activeSection, scrollToSection }}
-    >
+    <ScrollContext.Provider value={contextValue}>
       {children}
     </ScrollContext.Provider>
   );

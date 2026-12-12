@@ -6,15 +6,13 @@ import { ShowroomSections } from "@/components/showroom/ShowroomSections";
 
 export default function Home() {
   return (
-    <>
+    <LenisProvider>
       <OpeningDriftHero />
-      <LenisProvider>
-        <BMWShowroomStage />
-        <ShowroomChrome />
-        <main id="main" className="relative z-10">
-          <ShowroomSections />
-        </main>
-      </LenisProvider>
-    </>
+      <BMWShowroomStage />
+      <ShowroomChrome />
+      <main id="main" className="relative z-10">
+        <ShowroomSections />
+      </main>
+    </LenisProvider>
   );
 }

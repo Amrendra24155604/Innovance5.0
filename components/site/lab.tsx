@@ -11,8 +11,8 @@ export function Lab() {
       className="relative overflow-hidden border-b border-white/10 bg-navy py-20 text-white sm:py-28"
     >
       <div className="absolute inset-0 bg-grid opacity-[0.12]" />
-      <Spotlight className="-right-40 top-0" color="rgba(47,99,255,0.28)" />
-      <Spotlight className="-left-40 bottom-0" color="rgba(244,58,47,0.16)" delay={1.3} />
+      <Spotlight className="-right-20 top-0" color="rgba(30,70,230,0.2)" />
+      <Spotlight className="-left-20 bottom-0" color="rgba(226,35,26,0.16)" />
       <span
         aria-hidden
         className="pointer-events-none absolute -right-8 top-24 select-none font-display text-[16rem] font-black italic leading-none text-white/[0.04]"

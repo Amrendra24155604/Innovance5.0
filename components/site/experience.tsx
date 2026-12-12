@@ -9,7 +9,6 @@ export function Experience() {
       className="relative overflow-hidden border-b border-navy/10 bg-wec-yellow py-20 text-navy sm:py-28"
     >
       <div className="absolute inset-0 paper-grain opacity-60" />
-      <div className="pointer-events-none absolute -left-20 top-10 h-64 w-64 rounded-full bg-wec-red/15 blur-[70px]" />
       <div className="pointer-events-none absolute inset-y-0 right-0 w-2 bg-wec-red" />
 
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">

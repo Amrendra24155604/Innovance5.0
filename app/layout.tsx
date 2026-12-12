@@ -1,24 +1,35 @@
 import type { Metadata, Viewport } from "next";
-import { Barlow_Condensed, JetBrains_Mono, Space_Grotesk } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
 
-const barlow = Barlow_Condensed({
+const barlow = localFont({
+  src: [
+    { path: "./fonts/barlow-condensed-latin-600-normal.woff2", weight: "600", style: "normal" },
+    { path: "./fonts/barlow-condensed-latin-600-italic.woff2", weight: "600", style: "italic" },
+    { path: "./fonts/barlow-condensed-latin-700-normal.woff2", weight: "700", style: "normal" },
+    { path: "./fonts/barlow-condensed-latin-700-italic.woff2", weight: "700", style: "italic" },
+    { path: "./fonts/barlow-condensed-latin-800-normal.woff2", weight: "800", style: "normal" },
+    { path: "./fonts/barlow-condensed-latin-800-italic.woff2", weight: "800", style: "italic" },
+    { path: "./fonts/barlow-condensed-latin-900-normal.woff2", weight: "900", style: "normal" },
+    { path: "./fonts/barlow-condensed-latin-900-italic.woff2", weight: "900", style: "italic" },
+  ],
   variable: "--font-barlow",
-  subsets: ["latin"],
-  weight: ["600", "700", "800", "900"],
-  style: ["normal", "italic"],
   display: "swap",
 });
 
-const spaceGrotesk = Space_Grotesk({
-  variable: "--font-space",
-  subsets: ["latin"],
+const montserrat = localFont({
+  src: [
+    { path: "./fonts/montserrat-latin-wght-normal.woff2", weight: "100 900", style: "normal" },
+    { path: "./fonts/montserrat-latin-wght-italic.woff2", weight: "100 900", style: "italic" },
+  ],
+  variable: "--font-montserrat",
   display: "swap",
 });
 
-const jetbrains = JetBrains_Mono({
+const jetbrains = localFont({
+  src: "./fonts/jetbrains-mono-latin-wght-normal.woff2",
   variable: "--font-jetbrains",
-  subsets: ["latin"],
+  weight: "100 900",
   display: "swap",
 });
 
@@ -55,7 +66,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#06142f",
+  themeColor: "#070C38",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
@@ -63,7 +74,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html
       lang="en"
       data-theme="dark"
-      className={`dark ${barlow.variable} ${spaceGrotesk.variable} ${jetbrains.variable} h-full antialiased`}
+      className={`dark ${barlow.variable} ${montserrat.variable} ${jetbrains.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col bg-carbon text-foreground">
         <a

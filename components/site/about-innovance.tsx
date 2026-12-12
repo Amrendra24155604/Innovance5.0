@@ -30,7 +30,7 @@ export function AboutInnovance() {
           <h2 className="mt-5 max-w-5xl font-display text-[clamp(2.7rem,6.2vw,5.6rem)] font-black uppercase italic leading-[0.86] tracking-[-0.025em]">
             {lead}.
             <br />
-            <span className="bg-[linear-gradient(transparent_58%,#ffc93c_58%)]">{accent}</span>
+            <span className="border-b-4 border-wec-yellow">{accent}</span>
           </h2>
         </Reveal>
 
@@ -78,7 +78,7 @@ export function AboutInnovance() {
       </div>
 
       <div className="pointer-events-none absolute right-6 top-24 hidden xl:block">
-        <div className="grid h-36 w-36 rotate-12 place-items-center rounded-full bg-wec-red text-center text-cream shadow-[8px_8px_0_#071a3d]">
+        <div className="grid h-36 w-36 rotate-12 place-items-center rounded-full bg-wec-red text-center text-white shadow-[8px_8px_0_#0A1550]">
           <span>
             <span className="block font-mono text-[8px] font-bold uppercase tracking-[0.22em] text-wec-yellow">
               Building

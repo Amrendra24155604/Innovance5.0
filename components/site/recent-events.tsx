@@ -17,7 +17,6 @@ export function RecentEvents() {
       className="relative overflow-hidden border-b border-white/10 bg-navy py-20 text-white sm:py-28"
     >
       <div className="absolute inset-0 bg-grid opacity-[0.1]" />
-      <div className="pointer-events-none absolute -right-24 top-16 h-64 w-64 rounded-full bg-wec-blue/20 blur-[90px]" />
 
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
@@ -110,7 +109,7 @@ export function RecentEvents() {
                   <span
                     className="absolute inset-x-0 top-0 h-[2px]"
                     style={{
-                      backgroundColor: ["#f43a2f", "#2f63ff", "#ffc93c", "#f6f1e6"][index],
+                      backgroundColor: ["#E2231A", "#1E46E6", "#FFCD00", "#EAF2FF"][index],
                     }}
                   />
                   <p className="font-display text-3xl font-black italic leading-none sm:text-4xl">

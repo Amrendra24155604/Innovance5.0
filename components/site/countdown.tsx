@@ -61,7 +61,7 @@ export function Countdown({ compact = false }: { compact?: boolean }) {
             <span className="mt-1 block font-mono text-[10px] uppercase tracking-[0.18em] text-white/45">
               {cell.label}
             </span>
-            <span className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-wec-red/70 to-transparent" />
+            <span className="absolute inset-x-0 top-0 h-px bg-wec-red" />
           </div>
           {index < cells.length - 1 ? (
             <span aria-hidden className="self-center font-mono text-sm text-white/25">

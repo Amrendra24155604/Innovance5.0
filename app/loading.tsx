@@ -2,7 +2,6 @@ export default function Loading() {
   return (
     <div className="fixed inset-0 z-[100] flex flex-col items-center justify-center overflow-hidden bg-royal">
       <div className="absolute inset-0 bg-halftone opacity-20" />
-      <div className="absolute left-1/2 top-1/2 h-96 w-96 -translate-x-1/2 -translate-y-1/2 rounded-full bg-wec-yellow/15 blur-[100px]" />
 
       <div className="relative flex flex-col items-center">
         <div className="flex gap-3">

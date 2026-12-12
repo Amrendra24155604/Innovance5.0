@@ -51,8 +51,8 @@ export function Institutions() {
   return (
     <section id="kiit" className="relative overflow-hidden border-b border-white/10 bg-carbon py-20 sm:py-28">
       <div className="absolute inset-0 bg-grid opacity-[0.1]" />
-      <Spotlight className="-left-40 top-1/4" color="rgba(244,58,47,0.18)" />
-      <Spotlight className="-right-40 bottom-0" color="rgba(47,99,255,0.2)" delay={1.4} />
+      <Spotlight className="-left-20 top-1/4" color="rgba(226,35,26,0.18)" />
+      <Spotlight className="-right-20 bottom-0" color="rgba(30,70,230,0.2)" />
 
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <SectionHeading
@@ -67,14 +67,14 @@ export function Institutions() {
         />
 
         <div className="mt-14 space-y-16 sm:space-y-24">
-          <InstitutionBlock data={kiit} align="left" accent="#f43a2f" />
-          <div className="h-px w-full bg-gradient-to-r from-transparent via-white/15 to-transparent" />
-          <InstitutionBlock data={kiss} align="right" accent="#2f63ff" />
+          <InstitutionBlock data={kiit} align="left" accent="#E2231A" />
+          <div className="h-px w-full bg-sky/40" />
+          <InstitutionBlock data={kiss} align="right" accent="#1E46E6" />
         </div>
 
         <Reveal delay={0.1}>
           <div className="relative mt-16 overflow-hidden border border-white/10 bg-panel p-6 sm:mt-24 sm:p-10">
-            <div className="absolute inset-y-0 left-0 w-1 bg-gradient-to-b from-wec-red via-wec-blue to-wec-yellow" />
+            <div className="absolute inset-y-0 left-0 w-1 bg-wec-red" />
             <p className="max-w-4xl font-display text-3xl font-bold uppercase italic leading-[1.05] text-white sm:text-4xl lg:text-5xl">
               “Together, KIIT and KISS represent a world-class model of education and social
               responsibility — the ecosystem that makes Innovance possible.”

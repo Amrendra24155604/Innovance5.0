@@ -1,6 +1,6 @@
 import { cn } from "@/lib/utils";
 
-const colors = ["#ffffff", "#f43a2f", "#2f63ff", "#ffc93c"];
+const colors = ["#FFFFFF", "#E2231A", "#1E46E6", "#FFCD00"];
 
 // Deterministic positions keep server and client markup identical.
 const sparks = Array.from({ length: 42 }, (_, i) => ({

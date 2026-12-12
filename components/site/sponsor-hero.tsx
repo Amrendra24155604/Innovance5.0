@@ -16,11 +16,8 @@ export function SponsorHero() {
       id="top"
       className="relative isolate overflow-hidden bg-royal text-white"
     >
-      <div className="absolute inset-0 -z-30 bg-[linear-gradient(140deg,#2f63ff_0%,#1c50e6_45%,#0b2f9e_100%)]" />
+      <div className="absolute inset-0 -z-30 bg-royal" />
       <div className="absolute inset-0 -z-20 bg-halftone opacity-25" />
-      <div className="absolute inset-x-0 bottom-0 -z-20 h-40 bg-[linear-gradient(180deg,transparent,rgba(6,20,47,0.35))]" />
-      <div className="pointer-events-none absolute -left-24 top-16 -z-10 h-72 w-72 rounded-full bg-wec-yellow/25 blur-[90px]" />
-      <div className="pointer-events-none absolute right-0 top-0 -z-10 h-[28rem] w-[28rem] rounded-full bg-wec-red/25 blur-[110px]" />
 
       <span
         aria-hidden

@@ -1,7 +1,7 @@
 import { ArrowUpRight } from "lucide-react";
 import { credibility } from "@/lib/site";
 
-const accents = ["#f43a2f", "#ffc93c", "#2f63ff", "#f6f1e6"];
+const accents = ["#E2231A", "#FFCD00", "#1E46E6", "#EAF2FF"];
 
 function formatStat(stat: (typeof credibility)[number]) {
   if (stat.count !== undefined) {

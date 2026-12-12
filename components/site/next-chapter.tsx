@@ -23,8 +23,6 @@ export function NextChapter() {
       className="relative overflow-hidden border-b border-white/10 bg-navy py-20 text-white sm:py-28"
     >
       <div className="absolute inset-0 bg-grid-fine opacity-[0.12]" />
-      <div className="pointer-events-none absolute -left-24 top-0 h-72 w-72 rounded-full bg-wec-blue/20 blur-[100px]" />
-      <div className="pointer-events-none absolute -right-24 bottom-0 h-72 w-72 rounded-full bg-wec-red/15 blur-[100px]" />
 
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">

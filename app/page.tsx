@@ -1,35 +1,16 @@
-import { AboutInnovance } from "@/components/site/about-innovance";
-import { Contact } from "@/components/site/contact";
-import { CredibilityBand } from "@/components/site/credibility-band";
-import { Experience } from "@/components/site/experience";
-import { Footer } from "@/components/site/footer";
-import { Lab } from "@/components/site/lab";
-import { Legacy } from "@/components/site/legacy";
-import { NextChapter } from "@/components/site/next-chapter";
-import { Packages } from "@/components/site/packages";
-import { RecentEvents } from "@/components/site/recent-events";
-import { SiteNav } from "@/components/site/site-nav";
-import { SponsorHero } from "@/components/site/sponsor-hero";
-import { TopTicker } from "@/components/site/top-ticker";
+import { LenisProvider } from "@/components/story/LenisProvider";
+import { BMWShowroomStage } from "@/components/showroom/BMWShowroomStage";
+import { ShowroomChrome } from "@/components/showroom/ShowroomChrome";
+import { ShowroomSections } from "@/components/showroom/ShowroomSections";
 
 export default function Home() {
   return (
-    <>
-      <TopTicker />
-      <SiteNav />
-      <main id="main">
-        <SponsorHero />
-        <CredibilityBand />
-        <AboutInnovance />
-        <Lab />
-        <Legacy />
-        <NextChapter />
-        <Experience />
-        <RecentEvents />
-        <Packages />
-        <Contact />
+    <LenisProvider>
+      <BMWShowroomStage />
+      <ShowroomChrome />
+      <main id="main" className="relative z-10">
+        <ShowroomSections />
       </main>
-      <Footer />
-    </>
+    </LenisProvider>
   );
 }

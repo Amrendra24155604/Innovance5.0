@@ -9,14 +9,14 @@ export function Founder() {
   return (
     <section id="founder" className="relative overflow-hidden border-b border-white/10 bg-navy py-20 sm:py-28">
       <div className="absolute inset-0 bg-grid-fine opacity-[0.12]" />
-      <Spotlight className="-right-40 top-0" color="rgba(255,201,60,0.14)" />
-      <Spotlight className="-left-40 bottom-0" color="rgba(244,58,47,0.16)" delay={1.2} />
+      <Spotlight className="-right-20 top-0" color="rgba(255,205,0,0.14)" />
+      <Spotlight className="-left-20 bottom-0" color="rgba(226,35,26,0.16)" />
 
       <div className="relative mx-auto grid max-w-7xl gap-12 px-4 sm:px-6 lg:grid-cols-[0.85fr_1.15fr] lg:items-start lg:gap-16 lg:px-8">
         <Reveal>
           <div className="relative overflow-hidden border border-white/10 bg-panel">
             <div className="absolute inset-0 bg-grid-fine opacity-20" />
-            <div className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-wec-red via-wec-yellow to-wec-blue" />
+            <div className="absolute inset-x-0 top-0 h-1 bg-wec-red" />
             <div className="relative flex flex-col p-6 sm:p-8">
               <div className="flex items-center justify-between">
                 <span className="font-mono text-[9px] uppercase tracking-[0.24em] text-white/55">
@@ -27,7 +27,7 @@ export function Founder() {
                 </span>
               </div>
 
-              <div className="relative mx-auto my-10 grid h-40 w-40 place-items-center rounded-full border border-white/15 bg-[radial-gradient(circle_at_35%_30%,rgba(244,58,47,0.35),rgba(6,20,47,0.92)_68%)] sm:h-48 sm:w-48">
+              <div className="relative mx-auto my-10 grid h-40 w-40 place-items-center rounded-full border border-white/15 bg-royal sm:h-48 sm:w-48">
                 <span className="font-display text-7xl font-black italic leading-none text-white sm:text-8xl">
                   AS
                 </span>

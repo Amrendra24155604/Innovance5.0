@@ -41,8 +41,6 @@ export function Packages() {
       className="relative overflow-hidden border-b border-white/10 bg-panel py-20 text-white sm:py-28"
     >
       <div className="absolute inset-0 bg-halftone opacity-[0.07]" />
-      <div className="pointer-events-none absolute -left-24 top-16 h-72 w-72 rounded-full bg-wec-red/20 blur-[100px]" />
-      <div className="pointer-events-none absolute -right-24 bottom-0 h-72 w-72 rounded-full bg-wec-blue/25 blur-[100px]" />
 
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
@@ -76,7 +74,7 @@ export function Packages() {
               <div key={proof.label} className="bg-panel px-4 py-4">
                 <p
                   className="font-display text-3xl font-black italic leading-none sm:text-4xl"
-                  style={{ color: ["#f43a2f", "#ffc93c", "#2f63ff", "#f6f1e6"][index] }}
+                  style={{ color: ["#E2231A", "#FFCD00", "#1E46E6", "#EAF2FF"][index] }}
                 >
                   {proof.value}
                 </p>
@@ -141,7 +139,7 @@ export function Packages() {
               <p className="mb-4 font-mono text-[9px] font-bold uppercase tracking-[0.18em] text-wec-yellow">
                 Every primary sponsor receives
               </p>
-              <BenefitList items={primaryBenefits} accent="#ffc93c" />
+              <BenefitList items={primaryBenefits} accent="#FFCD00" />
             </div>
           </Reveal>
         </div>
@@ -182,7 +180,7 @@ export function Packages() {
               <p className="mb-4 font-mono text-[9px] font-bold uppercase tracking-[0.18em] text-wec-blue">
                 Class A–D sponsors receive
               </p>
-              <BenefitList items={secondaryBenefits} accent="#2f63ff" />
+              <BenefitList items={secondaryBenefits} accent="#1E46E6" />
             </div>
           </Reveal>
         </div>

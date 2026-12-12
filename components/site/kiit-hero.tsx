@@ -10,14 +10,14 @@ const institutionCards = [
     fullName: kiit.fullName,
     stat: "40,000+",
     label: "students",
-    accent: "#f43a2f",
+    accent: "#E2231A",
   },
   {
     name: kiss.name,
     fullName: kiss.fullName,
     stat: "80,000",
     label: "learners",
-    accent: "#2f63ff",
+    accent: "#1E46E6",
   },
 ];
 
@@ -25,9 +25,9 @@ export function KiitHero() {
   return (
     <section className="relative isolate overflow-hidden border-b border-white/10 bg-carbon">
       <div className="absolute inset-0 -z-20 bg-grid opacity-[0.12]" />
-      <div className="absolute inset-0 -z-20 bg-[radial-gradient(circle_at_20%_20%,rgba(244,58,47,0.16),transparent_40%),radial-gradient(circle_at_85%_70%,rgba(47,99,255,0.18),transparent_42%)]" />
-      <Spotlight className="-left-52 top-0 -z-10" color="rgba(244,58,47,0.22)" />
-      <Spotlight className="-right-40 bottom-0 -z-10" color="rgba(47,99,255,0.24)" delay={1.4} />
+      <div className="absolute inset-0 -z-20 bg-night" />
+      <Spotlight className="-left-20 top-0 -z-10" color="rgba(226,35,26,0.18)" />
+      <Spotlight className="-right-20 bottom-0 -z-10" color="rgba(30,70,230,0.2)" />
 
       <div className="pointer-events-none absolute right-[-2%] top-[8%] hidden select-none lg:block">
         <span className="text-outline-faint font-display text-[20rem] font-black italic leading-none">
@@ -63,7 +63,7 @@ export function KiitHero() {
                 {site.city}
               </span>
               <Link
-                href="/#event"
+                href="/#opening"
                 className="inline-flex min-h-11 items-center gap-2 border border-white/20 px-4 text-white/70 transition-colors hover:border-wec-yellow hover:text-wec-yellow"
               >
                 Explore Innovance 5.0
